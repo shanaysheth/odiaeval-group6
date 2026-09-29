@@ -22,9 +22,31 @@ on what the benchmark actually measures.
 Splits: **30,336 train / 3,793 validation / 3,717 test** (37,846 total, balanced at
 18,923 per class).
 
-Native Odia evaluation and the translationese gap are **pending the gold test set**. The
-harness is built and tested (`src/analysis.py`, section D); it runs in under a minute once
-the file is available.
+### Native Odia test set
+
+Same frozen model, run once on the course's native set: 1,034 YouTube comments, 10 labelled
+hateful. Label mapping (`hateful` → HATE) and bootstrap were fixed before predicting.
+
+| Metric | MT held-out | Native Odia |
+|---|---:|---:|
+| Accuracy | 90.02 | 89.17 |
+| **Macro-F1** | **90.02** [89.0, 91.0] | **51.22** [47.9, 54.9] |
+| HATE precision / recall / F1 | 89.67 / 90.39 / 90.03 | 4.5 / 50.0 / 8.2 |
+
+**Translationese gap (macro-F1, MT − native): +38.80 points**, 95% CI [+35.0, +42.2].
+
+Most of that is prevalence, not the model. The native set is 1% HATE against 50% in the
+MT split, and macro-F1 falls with prevalence alone:
+
+- the false-positive rate is **identical** on both sets (10.4%); **recall halves**
+  (90.4% → 50.0%);
+- the MT model's own error rates, scored at native prevalence, would already give 54.47;
+  35.5 of the 38.8 points appear with no change in behaviour;
+- balanced accuracy, which ignores prevalence, drops 90.02 → 69.78: a **~20-point gap**.
+
+86% of the native set is romanized rather than Odia script, which the model never saw in
+training; it flags Odia-script comments about twice as often as romanized ones. Details,
+the sensitivity mapping (`hateful` + `offensive`), and caveats are in report §5.
 
 ### Diagnostics
 
@@ -50,7 +72,9 @@ labels correlate strongly with sentence form. See `report/` for the full analysi
 | 5 Dedup — normalised exact match | `build_dataset.py` | → 104,061 |
 | 6–7 Balance + hash-based split | `build_dataset.py` | → 37,846 |
 | 8 Fine-tune IndicBERTv2, select on val macro-F1 | `finetune.py` | 90.02 test macro-F1 |
-| 9 Diagnostics + native harness | `analysis.py` | — |
+| 9 MT diagnostics | `analysis.py` | — |
+| 10 Native evaluation + gap | `native_eval.py` | 51.22 native macro-F1 |
+| 11 Gap decomposition (post-hoc) | `native_gap_decomposition.py` | prevalence vs. behaviour |
 
 Pinned artefacts:
 
@@ -86,15 +110,17 @@ export ODIAEVAL_ROOT=/home/nlp/Group6_HateSpeech/work
 **Resuming.** Every stage checks for its output first and skips if present, so re-running
 is cheap. The teacher scoring pass checkpoints every 100 batches and resumes mid-way.
 
-**Native evaluation**, once the gold set arrives:
+**Native evaluation.** The native set belongs to the course and is not in this repo.
+Place it at `$ODIAEVAL_ROOT/native/05_hate_speech_groups_6_7.jsonl`, then:
 
 ```bash
-mkdir -p "$ODIAEVAL_ROOT/native" && cp gold.csv "$ODIAEVAL_ROOT/native/"
-python src/analysis.py     # section D runs automatically
+cd src
+python native_eval.py               # frozen checkpoint, both label mappings, bootstrap CIs
+python native_gap_decomposition.py  # needs only artifacts/, no model or data
 ```
 
-It auto-detects text and label columns, evaluates the frozen checkpoint, reports the gap,
-and tests the question-form prediction on the native data.
+`native_eval.py` names its columns explicitly; `analysis.py`'s older auto-detecting
+harness (section D) picks the wrong columns on this file and should not be used for it.
 
 ---
 
@@ -138,6 +164,9 @@ Compute: ~13 min acquisition, ~1.5 min teacher scoring (138k rows), ~27 min fine
   judgement.
 - The HATE class is nearly absent from `Dolly_T` (65 of 2,551), so per-source results for
   that subset are not meaningful.
+- The native set has 10 hateful comments and a single annotator; script, domain, and
+  label-definition shifts are confounded in the gap. The prevalence decomposition is
+  post-hoc.
 
 ---
 

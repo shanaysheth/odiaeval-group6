@@ -1,0 +1,269 @@
+{
+  "mt_heldout": {
+    "n": 3717,
+    "n_hate": 1853,
+    "accuracy": 0.9001883239171374,
+    "macro_f1": 0.9001882083280828,
+    "hate_precision": 0.8966809421841542,
+    "hate_recall": 0.9039395574743659,
+    "hate_f1": 0.9002956194571352,
+    "confusion": [
+      [
+        1671,
+        193
+      ],
+      [
+        178,
+        1675
+      ]
+    ],
+    "macro_f1_ci95": [
+      0.8904851212223557,
+      0.9097808270888368
+    ]
+  },
+  "native": {
+    "primary_hateful_only": {
+      "n": 1034,
+      "n_hate": 10,
+      "accuracy": 0.8916827852998066,
+      "macro_f1": 0.5122066281401109,
+      "hate_precision": 0.044642857142857144,
+      "hate_recall": 0.5,
+      "hate_f1": 0.08196721311475409,
+      "confusion": [
+        [
+          917,
+          107
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "macro_f1_ci95": [
+        0.47941986998304126,
+        0.5488193018480493
+      ],
+      "gap_macro_f1": 0.3879815801879719,
+      "gap_ci95": [
+        0.3504018463878133,
+        0.422135181955748
+      ],
+      "majority_baseline": {
+        "n": 1034,
+        "n_hate": 10,
+        "accuracy": 0.9903288201160542,
+        "macro_f1": 0.4975704567541302,
+        "hate_precision": 0.0,
+        "hate_recall": 0.0,
+        "hate_f1": 0.0,
+        "confusion": [
+          [
+            1024,
+            0
+          ],
+          [
+            10,
+            0
+          ]
+        ]
+      },
+      "by_script": {
+        "mixed": {
+          "n": 18,
+          "n_hate": 1,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.47058823529411764,
+          "hate_precision": 0.0,
+          "hate_recall": 0.0,
+          "hate_f1": 0.0,
+          "confusion": [
+            [
+              16,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "odia_script": {
+          "n": 125,
+          "n_hate": 4,
+          "accuracy": 0.832,
+          "macro_f1": 0.5640259093173892,
+          "hate_precision": 0.13043478260869565,
+          "hate_recall": 0.75,
+          "hate_f1": 0.2222222222222222,
+          "confusion": [
+            [
+              101,
+              20
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        "romanized": {
+          "n": 891,
+          "n_hate": 5,
+          "accuracy": 0.9001122334455668,
+          "macro_f1": 0.49515842548558986,
+          "hate_precision": 0.022727272727272728,
+          "hate_recall": 0.4,
+          "hate_f1": 0.043010752688172046,
+          "confusion": [
+            [
+              800,
+              86
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "sensitivity_hate_or_offensive": {
+      "n": 1034,
+      "n_hate": 43,
+      "accuracy": 0.8713733075435203,
+      "macro_f1": 0.5362055882501728,
+      "hate_precision": 0.09821428571428571,
+      "hate_recall": 0.2558139534883721,
+      "hate_f1": 0.14193548387096774,
+      "confusion": [
+        [
+          890,
+          101
+        ],
+        [
+          32,
+          11
+        ]
+      ],
+      "macro_f1_ci95": [
+        0.49989893739893737,
+        0.5769022396844241
+      ],
+      "gap_macro_f1": 0.36398262007790994,
+      "gap_ci95": [
+        0.32198668330125507,
+        0.40220635853598585
+      ],
+      "majority_baseline": {
+        "n": 1034,
+        "n_hate": 43,
+        "accuracy": 0.9584139264990329,
+        "macro_f1": 0.4893827160493827,
+        "hate_precision": 0.0,
+        "hate_recall": 0.0,
+        "hate_f1": 0.0,
+        "confusion": [
+          [
+            991,
+            0
+          ],
+          [
+            43,
+            0
+          ]
+        ]
+      },
+      "by_script": {
+        "mixed": {
+          "n": 18,
+          "n_hate": 1,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.47058823529411764,
+          "hate_precision": 0.0,
+          "hate_recall": 0.0,
+          "hate_f1": 0.0,
+          "confusion": [
+            [
+              16,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "odia_script": {
+          "n": 125,
+          "n_hate": 8,
+          "accuracy": 0.848,
+          "macro_f1": 0.6501693916629843,
+          "hate_precision": 0.2608695652173913,
+          "hate_recall": 0.75,
+          "hate_f1": 0.3870967741935484,
+          "confusion": [
+            [
+              100,
+              17
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        },
+        "romanized": {
+          "n": 891,
+          "n_hate": 34,
+          "accuracy": 0.8742985409652076,
+          "macro_f1": 0.5072486667983409,
+          "hate_precision": 0.056818181818181816,
+          "hate_recall": 0.14705882352941177,
+          "hate_f1": 0.08196721311475409,
+          "confusion": [
+            [
+              774,
+              83
+            ],
+            [
+              29,
+              5
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "prediction_test": {
+    "native_question_rate": 0.015473887814313346,
+    "pred_hate_rate": 0.10831721470019343,
+    "gold_hate_rate_primary": 0.009671179883945842,
+    "over_predicts": true,
+    "pred_rate_by_gold": {
+      "hateful": 0.5,
+      "neither": 0.10191725529767912,
+      "offensive": 0.18181818181818182
+    }
+  },
+  "surface_baseline_native_primary": {
+    "n": 1034,
+    "n_hate": 10,
+    "accuracy": 0.9835589941972921,
+    "macro_f1": 0.49585568015602144,
+    "hate_precision": 0.0,
+    "hate_recall": 0.0,
+    "hate_f1": 0.0,
+    "confusion": [
+      [
+        1017,
+        7
+      ],
+      [
+        10,
+        0
+      ]
+    ]
+  }
+}

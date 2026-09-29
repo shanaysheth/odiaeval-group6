@@ -1,0 +1,58 @@
+{
+  "primary_hateful_only": {
+    "native_prevalence": 0.009671179883945842,
+    "mt": {
+      "tpr": 0.9039395574743659,
+      "fpr": 0.10354077253218884,
+      "tpr_ci95": [
+        0.8896745571173471,
+        0.9165331452520958
+      ]
+    },
+    "native": {
+      "tpr": 0.5,
+      "fpr": 0.1044921875,
+      "tpr_ci95": [
+        0.2365895936154873,
+        0.7634104063845127
+      ]
+    },
+    "raw_macro_f1_gap": 0.3879815801879719,
+    "mt_rates_at_native_prevalence_macro_f1": 0.5447453434848027,
+    "gap_explained_by_prevalence": 0.35544286484328,
+    "gap_explained_by_behaviour": 0.03253871534469188,
+    "balanced_accuracy": {
+      "mt": 0.9001993924710886,
+      "native": 0.69775390625,
+      "gap": 0.2024454862210886
+    }
+  },
+  "sensitivity_hate_or_offensive": {
+    "native_prevalence": 0.041586073500967116,
+    "mt": {
+      "tpr": 0.9039395574743659,
+      "fpr": 0.10354077253218884,
+      "tpr_ci95": [
+        0.8896745571173471,
+        0.9165331452520958
+      ]
+    },
+    "native": {
+      "tpr": 0.2558139534883721,
+      "fpr": 0.10191725529767912,
+      "tpr_ci95": [
+        0.14929365877065542,
+        0.40238689868254857
+      ]
+    },
+    "raw_macro_f1_gap": 0.36398262007790994,
+    "mt_rates_at_native_prevalence_macro_f1": 0.6823639462649245,
+    "gap_explained_by_prevalence": 0.2178242620631583,
+    "gap_explained_by_behaviour": 0.14615835801475163,
+    "balanced_accuracy": {
+      "mt": 0.9001993924710886,
+      "native": 0.5769483490953465,
+      "gap": 0.32325104337574206
+    }
+  }
+}
