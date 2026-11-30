@@ -1,0 +1,689 @@
+
+========================================================================
+NATIVE v2 — STEP 1: CV   (device cuda NVIDIA RTX A4500, model ai4bharat/IndicBERTv2-MLM-only)
+========================================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  rows 1,590   labels {'neither': 1422, 'offensive': 121, 'hateful': 47}
+
+  annotator x label:
+  label         hateful  neither  offensive
+  annotator_id                             
+  G6-RIYA            42      420         78
+  G7-HARSH            5     1002         43
+
+  % hateful / % offensive by annotator:
+    G6-RIYA    hateful  7.78%   offensive 14.44%
+    G7-HARSH   hateful  0.48%   offensive  4.10%
+
+  script mix {'romanized': 1316, 'odia_script': 251, 'mixed': 23}
+  token lengths: median 12  p90 30  p99 72  max 252  -> max_len 96 (0.44% truncated)
+
+  folds (train / validation, label distribution):
+    fold 0: train 1272 {'neither': 1137, 'offensive': 97, 'hateful': 38}   val 318 {'neither': 285, 'offensive': 24, 'hateful': 9}
+    fold 1: train 1272 {'neither': 1137, 'offensive': 97, 'hateful': 38}   val 318 {'neither': 285, 'offensive': 24, 'hateful': 9}
+    fold 2: train 1272 {'neither': 1138, 'offensive': 96, 'hateful': 38}   val 318 {'neither': 284, 'offensive': 25, 'hateful': 9}
+    fold 3: train 1272 {'neither': 1138, 'offensive': 97, 'hateful': 37}   val 318 {'neither': 284, 'offensive': 24, 'hateful': 10}
+    fold 4: train 1272 {'neither': 1138, 'offensive': 97, 'hateful': 37}   val 318 {'neither': 284, 'offensive': 24, 'hateful': 10}
+
+--- run 1/20: scheme=3class lr=2e-05 fold=0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 32930.90it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [3class 2e-05 f0] epoch  1  train loss 0.9018  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f0] epoch  2  train loss 0.7105  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f0] epoch  3  train loss 0.6425  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f0] epoch  4  train loss 0.5581  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f0] epoch  5  train loss 0.4907  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f0] epoch  6  train loss 0.4064  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f0] epoch  7  train loss 0.3373  val primary macroF1 59.36  (hate P/R  100/  11)
+  [3class 2e-05 f0] epoch  8  train loss 0.2890  val primary macroF1 59.36  (hate P/R  100/  11)
+  [3class 2e-05 f0] epoch  9  train loss 0.2371  val primary macroF1 59.36  (hate P/R  100/  11)
+  [3class 2e-05 f0] epoch 10  train loss 0.2290  val primary macroF1 59.36  (hate P/R  100/  11)
+  elapsed 0.6 min, eta 11.9 min
+
+--- run 2/20: scheme=3class lr=2e-05 fold=1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20183.45it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [3class 2e-05 f1] epoch  1  train loss 0.9247  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f1] epoch  2  train loss 0.7083  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f1] epoch  3  train loss 0.6335  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f1] epoch  4  train loss 0.5080  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f1] epoch  5  train loss 0.4317  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f1] epoch  6  train loss 0.3492  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f1] epoch  7  train loss 0.3042  val primary macroF1 49.12  (hate P/R    0/   0)
+  [3class 2e-05 f1] epoch  8  train loss 0.2259  val primary macroF1 49.12  (hate P/R    0/   0)
+  [3class 2e-05 f1] epoch  9  train loss 0.2110  val primary macroF1 57.53  (hate P/R   33/  11)
+  [3class 2e-05 f1] epoch 10  train loss 0.2104  val primary macroF1 49.12  (hate P/R    0/   0)
+  elapsed 1.2 min, eta 11.2 min
+
+--- run 3/20: scheme=3class lr=2e-05 fold=2
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 24758.74it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [3class 2e-05 f2] epoch  1  train loss 0.9182  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f2] epoch  2  train loss 0.7175  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f2] epoch  3  train loss 0.6282  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f2] epoch  4  train loss 0.5200  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f2] epoch  5  train loss 0.4416  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 2e-05 f2] epoch  6  train loss 0.3333  val primary macroF1 64.66  (hate P/R   50/  22)
+  [3class 2e-05 f2] epoch  7  train loss 0.2732  val primary macroF1 63.48  (hate P/R   40/  22)
+  [3class 2e-05 f2] epoch  8  train loss 0.2202  val primary macroF1 56.18  (hate P/R   20/  11)
+  [3class 2e-05 f2] epoch  9  train loss 0.1853  val primary macroF1 62.45  (hate P/R   33/  22)
+  [3class 2e-05 f2] epoch 10  train loss 0.1720  val primary macroF1 64.66  (hate P/R   50/  22)
+  elapsed 1.9 min, eta 10.6 min
+
+--- run 4/20: scheme=3class lr=2e-05 fold=3
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 26036.95it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [3class 2e-05 f3] epoch  1  train loss 0.8973  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f3] epoch  2  train loss 0.7328  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f3] epoch  3  train loss 0.6194  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f3] epoch  4  train loss 0.5287  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f3] epoch  5  train loss 0.4235  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f3] epoch  6  train loss 0.3512  val primary macroF1 57.53  (hate P/R   50/  10)
+  [3class 2e-05 f3] epoch  7  train loss 0.2805  val primary macroF1 56.18  (hate P/R   25/  10)
+  [3class 2e-05 f3] epoch  8  train loss 0.2524  val primary macroF1 56.18  (hate P/R   25/  10)
+  [3class 2e-05 f3] epoch  9  train loss 0.2087  val primary macroF1 56.18  (hate P/R   25/  10)
+  [3class 2e-05 f3] epoch 10  train loss 0.1962  val primary macroF1 56.18  (hate P/R   25/  10)
+  elapsed 2.5 min, eta 10.0 min
+
+--- run 5/20: scheme=3class lr=2e-05 fold=4
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 24900.55it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [3class 2e-05 f4] epoch  1  train loss 0.9064  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f4] epoch  2  train loss 0.7142  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f4] epoch  3  train loss 0.6352  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f4] epoch  4  train loss 0.5434  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f4] epoch  5  train loss 0.4322  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 2e-05 f4] epoch  6  train loss 0.3877  val primary macroF1 49.12  (hate P/R    0/   0)
+  [3class 2e-05 f4] epoch  7  train loss 0.3082  val primary macroF1 49.04  (hate P/R    0/   0)
+  [3class 2e-05 f4] epoch  8  train loss 0.2613  val primary macroF1 48.96  (hate P/R    0/   0)
+  [3class 2e-05 f4] epoch  9  train loss 0.2120  val primary macroF1 49.04  (hate P/R    0/   0)
+  [3class 2e-05 f4] epoch 10  train loss 0.1899  val primary macroF1 49.04  (hate P/R    0/   0)
+  elapsed 3.1 min, eta 9.3 min
+
+--- run 6/20: scheme=3class lr=3e-05 fold=0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 22827.55it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [3class 3e-05 f0] epoch  1  train loss 0.8821  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f0] epoch  2  train loss 0.6822  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f0] epoch  3  train loss 0.6017  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f0] epoch  4  train loss 0.4660  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f0] epoch  5  train loss 0.3590  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f0] epoch  6  train loss 0.2695  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f0] epoch  7  train loss 0.1746  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f0] epoch  8  train loss 0.1409  val primary macroF1 59.36  (hate P/R  100/  11)
+  [3class 3e-05 f0] epoch  9  train loss 0.0903  val primary macroF1 59.36  (hate P/R  100/  11)
+  [3class 3e-05 f0] epoch 10  train loss 0.0704  val primary macroF1 59.36  (hate P/R  100/  11)
+  elapsed 3.7 min, eta 8.7 min
+
+--- run 7/20: scheme=3class lr=3e-05 fold=1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 24421.88it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [3class 3e-05 f1] epoch  1  train loss 0.9269  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f1] epoch  2  train loss 0.7478  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f1] epoch  3  train loss 0.6407  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f1] epoch  4  train loss 0.5231  val primary macroF1 55.62  (hate P/R   17/  11)
+  [3class 3e-05 f1] epoch  5  train loss 0.3835  val primary macroF1 56.81  (hate P/R   25/  11)
+  [3class 3e-05 f1] epoch  6  train loss 0.2739  val primary macroF1 49.12  (hate P/R    0/   0)
+  [3class 3e-05 f1] epoch  7  train loss 0.1994  val primary macroF1 63.48  (hate P/R   40/  22)
+  [3class 3e-05 f1] epoch  8  train loss 0.1413  val primary macroF1 56.81  (hate P/R   25/  11)
+  [3class 3e-05 f1] epoch  9  train loss 0.1024  val primary macroF1 56.81  (hate P/R   25/  11)
+  [3class 3e-05 f1] epoch 10  train loss 0.0842  val primary macroF1 56.81  (hate P/R   25/  11)
+  elapsed 4.4 min, eta 8.1 min
+
+--- run 8/20: scheme=3class lr=3e-05 fold=2
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 18081.25it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [3class 3e-05 f2] epoch  1  train loss 0.9309  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f2] epoch  2  train loss 0.7070  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f2] epoch  3  train loss 0.5620  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f2] epoch  4  train loss 0.4347  val primary macroF1 49.28  (hate P/R    0/   0)
+  [3class 3e-05 f2] epoch  5  train loss 0.3053  val primary macroF1 67.94  (hate P/R   43/  33)
+  [3class 3e-05 f2] epoch  6  train loss 0.2081  val primary macroF1 70.16  (hate P/R   40/  44)
+  [3class 3e-05 f2] epoch  7  train loss 0.1303  val primary macroF1 63.48  (hate P/R   40/  22)
+  [3class 3e-05 f2] epoch  8  train loss 0.0966  val primary macroF1 66.76  (hate P/R   38/  33)
+  [3class 3e-05 f2] epoch  9  train loss 0.0580  val primary macroF1 62.45  (hate P/R   33/  22)
+  [3class 3e-05 f2] epoch 10  train loss 0.0478  val primary macroF1 62.45  (hate P/R   33/  22)
+  elapsed 5.0 min, eta 7.5 min
+
+--- run 9/20: scheme=3class lr=3e-05 fold=3
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 25734.31it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [3class 3e-05 f3] epoch  1  train loss 0.8883  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 3e-05 f3] epoch  2  train loss 0.7053  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 3e-05 f3] epoch  3  train loss 0.5640  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 3e-05 f3] epoch  4  train loss 0.4490  val primary macroF1 56.18  (hate P/R   25/  10)
+  [3class 3e-05 f3] epoch  5  train loss 0.3040  val primary macroF1 55.12  (hate P/R   17/  10)
+  [3class 3e-05 f3] epoch  6  train loss 0.2055  val primary macroF1 56.18  (hate P/R   25/  10)
+  [3class 3e-05 f3] epoch  7  train loss 0.1592  val primary macroF1 55.62  (hate P/R   20/  10)
+  [3class 3e-05 f3] epoch  8  train loss 0.1019  val primary macroF1 56.18  (hate P/R   25/  10)
+  [3class 3e-05 f3] epoch  9  train loss 0.0824  val primary macroF1 56.18  (hate P/R   25/  10)
+  [3class 3e-05 f3] epoch 10  train loss 0.0766  val primary macroF1 56.18  (hate P/R   25/  10)
+  elapsed 5.6 min, eta 6.8 min
+
+--- run 10/20: scheme=3class lr=3e-05 fold=4
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 24508.65it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [3class 3e-05 f4] epoch  1  train loss 0.9115  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 3e-05 f4] epoch  2  train loss 0.7473  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 3e-05 f4] epoch  3  train loss 0.6198  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 3e-05 f4] epoch  4  train loss 0.4981  val primary macroF1 48.96  (hate P/R    0/   0)
+  [3class 3e-05 f4] epoch  5  train loss 0.3525  val primary macroF1 49.20  (hate P/R    0/   0)
+  [3class 3e-05 f4] epoch  6  train loss 0.2916  val primary macroF1 61.53  (hate P/R   33/  20)
+  [3class 3e-05 f4] epoch  7  train loss 0.1878  val primary macroF1 56.81  (hate P/R   33/  10)
+  [3class 3e-05 f4] epoch  8  train loss 0.1413  val primary macroF1 62.45  (hate P/R   40/  20)
+  [3class 3e-05 f4] epoch  9  train loss 0.1209  val primary macroF1 61.53  (hate P/R   33/  20)
+  [3class 3e-05 f4] epoch 10  train loss 0.0812  val primary macroF1 61.53  (hate P/R   33/  20)
+  elapsed 6.2 min, eta 6.2 min
+
+--- run 11/20: scheme=binary lr=2e-05 fold=0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 35307.38it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [binary 2e-05 f0] epoch  1  train loss 0.5177  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f0] epoch  2  train loss 0.4583  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f0] epoch  3  train loss 0.3992  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f0] epoch  4  train loss 0.3854  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f0] epoch  5  train loss 0.2973  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f0] epoch  6  train loss 0.2264  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f0] epoch  7  train loss 0.1716  val primary macroF1 67.62  (hate P/R  100/  22)
+  [binary 2e-05 f0] epoch  8  train loss 0.1671  val primary macroF1 72.52  (hate P/R   75/  33)
+  [binary 2e-05 f0] epoch  9  train loss 0.1027  val primary macroF1 74.52  (hate P/R  100/  33)
+  [binary 2e-05 f0] epoch 10  train loss 0.0839  val primary macroF1 72.52  (hate P/R   75/  33)
+  elapsed 6.8 min, eta 5.6 min
+
+--- run 12/20: scheme=binary lr=2e-05 fold=1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 22106.27it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [binary 2e-05 f1] epoch  1  train loss 0.5611  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f1] epoch  2  train loss 0.4320  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f1] epoch  3  train loss 0.3660  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f1] epoch  4  train loss 0.3318  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f1] epoch  5  train loss 0.2407  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f1] epoch  6  train loss 0.1936  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f1] epoch  7  train loss 0.1632  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f1] epoch  8  train loss 0.0957  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f1] epoch  9  train loss 0.0672  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f1] epoch 10  train loss 0.0915  val primary macroF1 49.20  (hate P/R    0/   0)
+  elapsed 7.5 min, eta 5.0 min
+
+--- run 13/20: scheme=binary lr=2e-05 fold=2
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 22437.27it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [binary 2e-05 f2] epoch  1  train loss 0.5225  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f2] epoch  2  train loss 0.4151  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f2] epoch  3  train loss 0.3864  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f2] epoch  4  train loss 0.3150  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 2e-05 f2] epoch  5  train loss 0.2801  val primary macroF1 66.03  (hate P/R   67/  22)
+  [binary 2e-05 f2] epoch  6  train loss 0.1795  val primary macroF1 71.41  (hate P/R   44/  44)
+  [binary 2e-05 f2] epoch  7  train loss 0.1105  val primary macroF1 57.53  (hate P/R   33/  11)
+  [binary 2e-05 f2] epoch  8  train loss 0.0774  val primary macroF1 56.81  (hate P/R   25/  11)
+  [binary 2e-05 f2] epoch  9  train loss 0.0463  val primary macroF1 49.04  (hate P/R    0/   0)
+  [binary 2e-05 f2] epoch 10  train loss 0.0756  val primary macroF1 49.12  (hate P/R    0/   0)
+  elapsed 8.1 min, eta 4.4 min
+
+--- run 14/20: scheme=binary lr=2e-05 fold=3
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 26385.94it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [binary 2e-05 f3] epoch  1  train loss 0.5010  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f3] epoch  2  train loss 0.4472  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f3] epoch  3  train loss 0.3966  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f3] epoch  4  train loss 0.3239  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f3] epoch  5  train loss 0.2432  val primary macroF1 48.96  (hate P/R    0/   0)
+  [binary 2e-05 f3] epoch  6  train loss 0.1840  val primary macroF1 55.12  (hate P/R   17/  10)
+  [binary 2e-05 f3] epoch  7  train loss 0.1167  val primary macroF1 52.92  (hate P/R    8/  10)
+  [binary 2e-05 f3] epoch  8  train loss 0.1154  val primary macroF1 55.12  (hate P/R   17/  10)
+  [binary 2e-05 f3] epoch  9  train loss 0.0542  val primary macroF1 53.22  (hate P/R    9/  10)
+  [binary 2e-05 f3] epoch 10  train loss 0.0475  val primary macroF1 54.67  (hate P/R   14/  10)
+  elapsed 8.7 min, eta 3.7 min
+
+--- run 15/20: scheme=binary lr=2e-05 fold=4
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 22800.73it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [binary 2e-05 f4] epoch  1  train loss 0.5070  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f4] epoch  2  train loss 0.4447  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f4] epoch  3  train loss 0.3907  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f4] epoch  4  train loss 0.2688  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f4] epoch  5  train loss 0.1840  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 2e-05 f4] epoch  6  train loss 0.1550  val primary macroF1 55.12  (hate P/R   17/  10)
+  [binary 2e-05 f4] epoch  7  train loss 0.0780  val primary macroF1 55.12  (hate P/R   17/  10)
+  [binary 2e-05 f4] epoch  8  train loss 0.0617  val primary macroF1 55.12  (hate P/R   17/  10)
+  [binary 2e-05 f4] epoch  9  train loss 0.0477  val primary macroF1 55.62  (hate P/R   20/  10)
+  [binary 2e-05 f4] epoch 10  train loss 0.0588  val primary macroF1 55.12  (hate P/R   17/  10)
+  elapsed 9.3 min, eta 3.1 min
+
+--- run 16/20: scheme=binary lr=3e-05 fold=0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 25963.25it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [binary 3e-05 f0] epoch  1  train loss 0.5014  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f0] epoch  2  train loss 0.4350  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f0] epoch  3  train loss 0.4264  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f0] epoch  4  train loss 0.3590  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f0] epoch  5  train loss 0.2443  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f0] epoch  6  train loss 0.1765  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f0] epoch  7  train loss 0.0968  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f0] epoch  8  train loss 0.0487  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f0] epoch  9  train loss 0.0195  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f0] epoch 10  train loss 0.0125  val primary macroF1 49.28  (hate P/R    0/   0)
+  elapsed 9.9 min, eta 2.5 min
+
+--- run 17/20: scheme=binary lr=3e-05 fold=1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 31766.57it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [binary 3e-05 f1] epoch  1  train loss 0.5376  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f1] epoch  2  train loss 0.4118  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f1] epoch  3  train loss 0.3387  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f1] epoch  4  train loss 0.3259  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 3e-05 f1] epoch  5  train loss 0.2101  val primary macroF1 49.04  (hate P/R    0/   0)
+  [binary 3e-05 f1] epoch  6  train loss 0.0902  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 3e-05 f1] epoch  7  train loss 0.0466  val primary macroF1 56.81  (hate P/R   25/  11)
+  [binary 3e-05 f1] epoch  8  train loss 0.0090  val primary macroF1 49.12  (hate P/R    0/   0)
+  [binary 3e-05 f1] epoch  9  train loss 0.0019  val primary macroF1 64.66  (hate P/R   50/  22)
+  [binary 3e-05 f1] epoch 10  train loss 0.0020  val primary macroF1 64.66  (hate P/R   50/  22)
+  elapsed 10.6 min, eta 1.9 min
+
+--- run 18/20: scheme=binary lr=3e-05 fold=2
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 25197.48it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [binary 3e-05 f2] epoch  1  train loss 0.5210  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f2] epoch  2  train loss 0.4413  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f2] epoch  3  train loss 0.3684  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f2] epoch  4  train loss 0.2830  val primary macroF1 49.28  (hate P/R    0/   0)
+  [binary 3e-05 f2] epoch  5  train loss 0.1616  val primary macroF1 61.53  (hate P/R   29/  22)
+  [binary 3e-05 f2] epoch  6  train loss 0.1154  val primary macroF1 49.12  (hate P/R    0/   0)
+  [binary 3e-05 f2] epoch  7  train loss 0.0563  val primary macroF1 57.53  (hate P/R   33/  11)
+  [binary 3e-05 f2] epoch  8  train loss 0.0335  val primary macroF1 57.53  (hate P/R   33/  11)
+  [binary 3e-05 f2] epoch  9  train loss 0.0200  val primary macroF1 56.81  (hate P/R   25/  11)
+  [binary 3e-05 f2] epoch 10  train loss 0.0259  val primary macroF1 57.53  (hate P/R   33/  11)
+  elapsed 11.2 min, eta 1.2 min
+
+--- run 19/20: scheme=binary lr=3e-05 fold=3
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 23336.87it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [binary 3e-05 f3] epoch  1  train loss 0.4824  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 3e-05 f3] epoch  2  train loss 0.4186  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 3e-05 f3] epoch  3  train loss 0.3915  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 3e-05 f3] epoch  4  train loss 0.2297  val primary macroF1 56.18  (hate P/R   25/  10)
+  [binary 3e-05 f3] epoch  5  train loss 0.1322  val primary macroF1 56.81  (hate P/R   33/  10)
+  [binary 3e-05 f3] epoch  6  train loss 0.0846  val primary macroF1 55.12  (hate P/R   17/  10)
+  [binary 3e-05 f3] epoch  7  train loss 0.0868  val primary macroF1 54.26  (hate P/R   12/  10)
+  [binary 3e-05 f3] epoch  8  train loss 0.0571  val primary macroF1 54.26  (hate P/R   12/  10)
+  [binary 3e-05 f3] epoch  9  train loss 0.0363  val primary macroF1 54.67  (hate P/R   14/  10)
+  [binary 3e-05 f3] epoch 10  train loss 0.0258  val primary macroF1 54.67  (hate P/R   14/  10)
+  elapsed 11.8 min, eta 0.6 min
+
+--- run 20/20: scheme=binary lr=3e-05 fold=4
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 25785.19it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [binary 3e-05 f4] epoch  1  train loss 0.5039  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 3e-05 f4] epoch  2  train loss 0.4649  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 3e-05 f4] epoch  3  train loss 0.4169  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 3e-05 f4] epoch  4  train loss 0.2930  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 3e-05 f4] epoch  5  train loss 0.1743  val primary macroF1 49.20  (hate P/R    0/   0)
+  [binary 3e-05 f4] epoch  6  train loss 0.1417  val primary macroF1 55.62  (hate P/R   20/  10)
+  [binary 3e-05 f4] epoch  7  train loss 0.0509  val primary macroF1 56.18  (hate P/R   25/  10)
+  [binary 3e-05 f4] epoch  8  train loss 0.0302  val primary macroF1 56.18  (hate P/R   25/  10)
+  [binary 3e-05 f4] epoch  9  train loss 0.0205  val primary macroF1 56.18  (hate P/R   25/  10)
+  [binary 3e-05 f4] epoch 10  train loss 0.0132  val primary macroF1 56.18  (hate P/R   25/  10)
+  elapsed 12.4 min, eta 0.0 min
+
+========================================================================
+CV SUMMARY (mean over 5 folds; selection on PRIMARY macro-F1)
+========================================================================
+  scheme       lr  best ep  primary mean±sd    sensitivity  3-class
+  3class    2e-05      9     56.91 ± 4.99       67.96      47.45
+  3class    3e-05      8     60.31 ± 4.37       68.83      49.16
+  binary    2e-05      8     57.77 ± 8.72       52.38        n/a
+  binary    3e-05     10     56.47 ± 5.55       51.30        n/a
+
+  SELECTED: scheme=3class  lr=3e-05  epochs=8  CV primary macro-F1 60.31 ± 4.37
+
+  pooled out-of-fold, selected config, by annotator (primary mapping):
+    G6-RIYA    n= 540 gold hateful 42  predicted  22  macroF1 60.14  hate P/R   36/  19
+    G7-HARSH   n=1050 gold hateful  5  predicted   0  macroF1 49.88  hate P/R    0/   0
+    ALL        n=1590 gold hateful 47  predicted  22  macroF1 60.74
+
+  full curve for the selected config (primary macro-F1 by epoch):
+   e1:49.2  e2:49.2  e3:49.2  e4:51.9  e5:55.7  e6:57.3  e7:57.7  e8:60.3  e9:59.3  e10:59.3
+
+========================================================================
+SAVED /mnt/ssd/nlp/Group6_HateSpeech/artifacts/native_v2/cv_results.json
+========================================================================

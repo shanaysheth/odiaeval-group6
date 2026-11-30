@@ -1,0 +1,37 @@
+
+========================================================================
+NATIVE v2 — STEP 3: TEST (read once)
+========================================================================
+  test rows 1,034  {'neither': 991, 'offensive': 33, 'hateful': 10}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 10526.74it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 9322.22it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 9613.27it/s]
+
+========================================================================
+RESULTS — native Odia test set (unchanged, 1,034 rows)
+========================================================================
+  PRIMARY (HATE = hateful)  ensemble macro-F1 49.76  95% CI [49.6, 49.9]
+     hate P/R/F1 0.0/0.0/0.0   predicted HATE 0 (gold 10)   confusion [[1024, 0], [10, 0]]
+     per seed [49.76, 49.71, 58.09]  ->  mean 52.52 ± 4.83
+
+  SENSITIVITY (HATE = hateful+offensive)  ensemble macro-F1 62.39  95% CI [55.8, 68.5]   confusion [[960, 31], [31, 12]]
+  3-CLASS macro-F1  ensemble 39.31  95% CI [35.4, 43.4]   per-seed mean 40.71 ± 3.93
+
+  majority baseline (all NON_HATE) primary macro-F1 49.76
+
+  gold hateful rows:
+    pred=offensive p(hate)=0.003  'Elina ra akhi gote katasa bhali heichi elina ku kia heroine kala chhiii chhhii😂😂'
+    pred=offensive p(hate)=0.223  "We Hate Bastad Muslim Actor's Name 😮😮😮😮"
+    pred=neither   p(hate)=0.001  'ମରିବ ଆସିଗଲା ସମୟ'
+    pred=offensive p(hate)=0.450  'ସତ କହେଲେ ତମେ ବରଗଡ଼ିଏ କୀର୍ତନ କେ ବର୍ବାଦ କରିଦେଲ ନ ଆଉ କୀର୍ତନ ର ନା ରେ ପଇସା କମାଉଛ କୀର୍ତ'
+    pred=offensive p(hate)=0.031  'ଆମିଷ ନାଁ ରେ ବାଳ ବି ଏମାନେ ଖାଇଯିବେ'
+    pred=neither   p(hate)=0.005  'Ki alajuka sale amiti kabita re dislike daucha lajuka mane'
+    pred=neither   p(hate)=0.007  'ହେ ପ୍ରଭୁ ସେ ଲୋକକୁ ନିଆଁ ରେ ପକାଇବା ଦରକାର ଥିଲା'
+    pred=neither   p(hate)=0.001  'ଏ କି ବାଳ ଉପସ୍ଥାପନା Besharam actor'
+    pred=neither   p(hate)=0.004  'Samastanku chance dauchi tarang ama aade najar dauni'
+    pred=neither   p(hate)=0.003  'Purna chanra ku kain nauchha over actig. Kaaruchhhi se maaa ghi'
+
+========================================================================
+SAVED /mnt/ssd/nlp/Group6_HateSpeech/artifacts/native_v2/test_results.json
+      /mnt/ssd/nlp/Group6_HateSpeech/artifacts/native_v2/test_predictions.parquet
+========================================================================

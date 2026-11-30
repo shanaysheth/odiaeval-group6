@@ -1,0 +1,44 @@
+{
+  "model": "ai4bharat/IndicBERTv2-MLM-only",
+  "selected": {
+    "scheme": "3class",
+    "lr": 3e-05,
+    "epochs": 8,
+    "cv_primary_mean": 0.6031098518542981,
+    "cv_primary_sd": 0.04369750037049877
+  },
+  "max_len": 96,
+  "fixed": {
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.1,
+    "max_grad_norm": 1.0,
+    "schedule_epochs": 10,
+    "class_weight": "sqrt(N/(K*count))",
+    "fp16_autocast": true,
+    "decision": "argmax (no threshold tuning)"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "checkpoints": [
+    "/mnt/ssd/nlp/Group6_HateSpeech/checkpoints/native_v2/seed_42",
+    "/mnt/ssd/nlp/Group6_HateSpeech/checkpoints/native_v2/seed_43",
+    "/mnt/ssd/nlp/Group6_HateSpeech/checkpoints/native_v2/seed_44"
+  ],
+  "n_train": 1590,
+  "train_labels": {
+    "neither": 1422,
+    "offensive": 121,
+    "hateful": 47
+  },
+  "class_weights": [
+    0.6105034698005715,
+    2.0928844424038795,
+    3.3580642853704945
+  ],
+  "minutes": 1.8200811902681986
+}
