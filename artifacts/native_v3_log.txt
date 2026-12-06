@@ -1,0 +1,61 @@
+
+========================================================================
+TASK 3 REDO — Task 1 recipe on Native Odia   device cuda NVIDIA RTX A4500
+========================================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  train pool 1,590 -> 1,536 after Task 1 dedup (removed 54)
+  train      1,365  {'neither': 1216, 'offensive': 107, 'hateful': 42}   -> HATE 42 / NON_HATE 1323
+  validation   171  {'neither': 152, 'offensive': 14, 'hateful': 5}   -> HATE 5 / NON_HATE 166
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 51736.60it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+  43 steps/epoch x 5 = 215 steps, validation every 21
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.21it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.21it/s]
+  ep1 step   21  loss 0.4291  VAL macroF1 49.26  predHATE 0/5  <-- best, saved
+  ep1 step   42  loss 0.3066  VAL macroF1 49.26  predHATE 0/5
+  ep2 step   63  loss 0.1566  VAL macroF1 49.26  predHATE 0/5
+  ep2 step   84  loss 0.1365  VAL macroF1 49.26  predHATE 0/5
+  ep3 step  105  loss 0.1016  VAL macroF1 49.26  predHATE 0/5
+  ep3 step  126  loss 0.1201  VAL macroF1 49.26  predHATE 0/5
+  ep4 step  147  loss 0.0614  VAL macroF1 49.26  predHATE 0/5
+  ep4 step  168  loss 0.0964  VAL macroF1 49.26  predHATE 0/5
+  ep5 step  189  loss 0.1241  VAL macroF1 49.26  predHATE 0/5
+  ep5 step  210  loss 0.1012  VAL macroF1 49.26  predHATE 0/5
+  ep5 step  215  loss 0.0973  VAL macroF1 49.26  predHATE 0/5
+
+  trained in 0.4 min; best val macro-F1 49.26 at step 21 (epoch 1)
+
+========================================================================
+TEST — supplied Native Odia test set (unchanged), read once
+========================================================================
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 10157.05it/s]
+  test rows 1,034  {'neither': 991, 'offensive': 33, 'hateful': 10}
+  macro-F1 (HATE = hateful)           49.76   95% CI [49.6, 49.9]
+     accuracy 99.03  hate P/R/F1 0.0/0.0/0.0  predicted HATE 0 (gold 10)  confusion [[1024, 0], [10, 0]]
+  macro-F1 (HATE = hateful+offensive)  48.94   confusion [[991, 0], [43, 0]]
+  majority baseline (all NON_HATE)     49.76
+
+  Task 1 (MT train, MT test)               90.02
+  Task 1 model on native test              51.22
+  Task 3 redo (native train, native test)  49.76
+
+========================================================================
+SAVED /mnt/ssd/nlp/Group6_HateSpeech/artifacts/native_v3/results.json
+========================================================================

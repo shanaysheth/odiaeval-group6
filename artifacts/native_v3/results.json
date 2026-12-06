@@ -1,0 +1,263 @@
+{
+  "task": "Task 3 redo: Native Odia training with Task 1 settings",
+  "group": 6,
+  "settings": {
+    "model": "ai4bharat/IndicBERTv2-MLM-only",
+    "max_length": 256,
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "lr": 2e-05,
+    "epochs": 5,
+    "warmup_frac": 0.1,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "evals_per_epoch": 2,
+    "seed": 42,
+    "preprocessing": "NFC+strip; Task 1 dedup on train pool",
+    "labels": "HATE = hateful; NON_HATE = offensive + neither",
+    "loss": "cross-entropy (unweighted, as Task 1)",
+    "selection": "best validation macro-F1, checked twice per epoch",
+    "decision": "argmax",
+    "validation": "stratified 1/9 of deduplicated train pool, seed 42"
+  },
+  "counts": {
+    "train_file": 1590,
+    "after_dedup": 1536,
+    "train": {
+      "n": 1365,
+      "neither": 1216,
+      "offensive": 107,
+      "hateful": 42
+    },
+    "validation": {
+      "n": 171,
+      "neither": 152,
+      "offensive": 14,
+      "hateful": 5
+    },
+    "test": {
+      "n": 1034,
+      "neither": 991,
+      "offensive": 33,
+      "hateful": 10
+    }
+  },
+  "best_val": {
+    "macro_f1": 0.49258160237388726,
+    "step": 21,
+    "epoch": 1
+  },
+  "history": [
+    {
+      "step": 21,
+      "epoch": 1,
+      "train_loss": 0.4290709722609747,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    },
+    {
+      "step": 42,
+      "epoch": 1,
+      "train_loss": 0.3066155427978152,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    },
+    {
+      "step": 63,
+      "epoch": 2,
+      "train_loss": 0.1566225528717041,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    },
+    {
+      "step": 84,
+      "epoch": 2,
+      "train_loss": 0.13645223291908823,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    },
+    {
+      "step": 105,
+      "epoch": 3,
+      "train_loss": 0.1015766796312834,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    },
+    {
+      "step": 126,
+      "epoch": 3,
+      "train_loss": 0.12014382109045982,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    },
+    {
+      "step": 147,
+      "epoch": 4,
+      "train_loss": 0.061441194680002004,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    },
+    {
+      "step": 168,
+      "epoch": 4,
+      "train_loss": 0.09635957158528842,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    },
+    {
+      "step": 189,
+      "epoch": 5,
+      "train_loss": 0.12411818784825943,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    },
+    {
+      "step": 210,
+      "epoch": 5,
+      "train_loss": 0.10123536461278011,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    },
+    {
+      "step": 215,
+      "epoch": 5,
+      "train_loss": 0.0973221136928471,
+      "n": 171,
+      "n_hate": 5,
+      "pred_hate": 0,
+      "accuracy": 0.9707602339181286,
+      "macro_f1": 0.49258160237388726,
+      "hate_precision": 0.0,
+      "hate_recall": 0.0,
+      "hate_f1": 0.0
+    }
+  ],
+  "test_primary": {
+    "n": 1034,
+    "n_hate": 10,
+    "pred_hate": 0,
+    "accuracy": 0.9903288201160542,
+    "macro_f1": 0.4975704567541302,
+    "hate_precision": 0.0,
+    "hate_recall": 0.0,
+    "hate_f1": 0.0,
+    "confusion": [
+      [
+        1024,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "macro_f1_ci95": [
+      0.49585568015602144,
+      0.49878817256422686
+    ]
+  },
+  "test_hateful_or_offensive": {
+    "n": 1034,
+    "n_hate": 43,
+    "pred_hate": 0,
+    "accuracy": 0.9584139264990329,
+    "macro_f1": 0.4893827160493827,
+    "hate_precision": 0.0,
+    "hate_recall": 0.0,
+    "hate_f1": 0.0,
+    "confusion": [
+      [
+        991,
+        0
+      ],
+      [
+        43,
+        0
+      ]
+    ]
+  },
+  "majority_baseline": {
+    "n": 1034,
+    "n_hate": 10,
+    "pred_hate": 0,
+    "accuracy": 0.9903288201160542,
+    "macro_f1": 0.4975704567541302,
+    "hate_precision": 0.0,
+    "hate_recall": 0.0,
+    "hate_f1": 0.0,
+    "confusion": [
+      [
+        1024,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ]
+  },
+  "reference": {
+    "task1_mt_macro_f1": 0.9002,
+    "task1_model_on_native_macro_f1": 0.5122
+  }
+}
