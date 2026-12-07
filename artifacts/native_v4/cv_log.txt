@@ -1,0 +1,682 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+========================================================================
+TASK 3 + AUGMENTATION — CV   device cuda NVIDIA RTX A4500
+========================================================================
+  train pool 1,536 after Task 1 dedup   {'neither': 1368, 'offensive': 121, 'hateful': 47}
+  20 runs to do (0 already done)
+
+--- arm=none fold=0: train 1228 -> 1228 (HATE 37 -> 37, 3.0%)   val 308 (hateful 10)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 51090.56it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [none f0] ep1 step   19 loss 0.4461 VAL macroF1 49.17 predHATE 0/10
+  [none f0] ep1 step   38 loss 0.2959 VAL macroF1 49.17 predHATE 0/10
+  [none f0] ep2 step   57 loss 0.1166 VAL macroF1 49.17 predHATE 0/10
+  [none f0] ep2 step   76 loss 0.1368 VAL macroF1 49.17 predHATE 0/10
+  [none f0] ep3 step   95 loss 0.1229 VAL macroF1 49.17 predHATE 0/10
+  [none f0] ep3 step  114 loss 0.1166 VAL macroF1 49.17 predHATE 0/10
+  [none f0] ep4 step  133 loss 0.0997 VAL macroF1 49.17 predHATE 0/10
+  [none f0] ep4 step  152 loss 0.1052 VAL macroF1 49.17 predHATE 0/10
+  [none f0] ep5 step  171 loss 0.0978 VAL macroF1 49.17 predHATE 0/10
+  [none f0] ep5 step  190 loss 0.0845 VAL macroF1 49.17 predHATE 0/10
+  [none f0] ep5 step  195 loss 0.0851 VAL macroF1 49.17 predHATE 0/10
+  elapsed 0.7 min, eta 12.9 min
+
+--- arm=none fold=1: train 1229 -> 1229 (HATE 38 -> 38, 3.1%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 26626.68it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [none f1] ep1 step   19 loss 0.4512 VAL macroF1 49.26 predHATE 0/9
+  [none f1] ep1 step   38 loss 0.3126 VAL macroF1 49.26 predHATE 0/9
+  [none f1] ep2 step   57 loss 0.1137 VAL macroF1 49.26 predHATE 0/9
+  [none f1] ep2 step   76 loss 0.1497 VAL macroF1 49.26 predHATE 0/9
+  [none f1] ep3 step   95 loss 0.1244 VAL macroF1 49.26 predHATE 0/9
+  [none f1] ep3 step  114 loss 0.1411 VAL macroF1 49.26 predHATE 0/9
+  [none f1] ep4 step  133 loss 0.1205 VAL macroF1 49.26 predHATE 0/9
+  [none f1] ep4 step  152 loss 0.1251 VAL macroF1 49.26 predHATE 0/9
+  [none f1] ep5 step  171 loss 0.1401 VAL macroF1 49.26 predHATE 0/9
+  [none f1] ep5 step  190 loss 0.1176 VAL macroF1 49.26 predHATE 0/9
+  [none f1] ep5 step  195 loss 0.1131 VAL macroF1 49.26 predHATE 0/9
+  elapsed 1.4 min, eta 12.3 min
+
+--- arm=none fold=2: train 1229 -> 1229 (HATE 38 -> 38, 3.1%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 30042.35it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [none f2] ep1 step   19 loss 0.4421 VAL macroF1 49.26 predHATE 0/9
+  [none f2] ep1 step   38 loss 0.3102 VAL macroF1 49.26 predHATE 0/9
+  [none f2] ep2 step   57 loss 0.1447 VAL macroF1 49.26 predHATE 0/9
+  [none f2] ep2 step   76 loss 0.1560 VAL macroF1 49.26 predHATE 0/9
+  [none f2] ep3 step   95 loss 0.1398 VAL macroF1 49.26 predHATE 0/9
+  [none f2] ep3 step  114 loss 0.1231 VAL macroF1 49.26 predHATE 0/9
+  [none f2] ep4 step  133 loss 0.1349 VAL macroF1 49.26 predHATE 0/9
+  [none f2] ep4 step  152 loss 0.1213 VAL macroF1 49.26 predHATE 0/9
+  [none f2] ep5 step  171 loss 0.0984 VAL macroF1 49.26 predHATE 0/9
+  [none f2] ep5 step  190 loss 0.1003 VAL macroF1 49.26 predHATE 0/9
+  [none f2] ep5 step  195 loss 0.1016 VAL macroF1 49.26 predHATE 0/9
+  elapsed 2.0 min, eta 11.6 min
+
+--- arm=none fold=3: train 1229 -> 1229 (HATE 38 -> 38, 3.1%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20366.16it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [none f3] ep1 step   19 loss 0.4670 VAL macroF1 49.26 predHATE 0/9
+  [none f3] ep1 step   38 loss 0.3099 VAL macroF1 49.26 predHATE 0/9
+  [none f3] ep2 step   57 loss 0.1772 VAL macroF1 49.26 predHATE 0/9
+  [none f3] ep2 step   76 loss 0.1487 VAL macroF1 49.26 predHATE 0/9
+  [none f3] ep3 step   95 loss 0.1193 VAL macroF1 49.26 predHATE 0/9
+  [none f3] ep3 step  114 loss 0.1411 VAL macroF1 49.26 predHATE 0/9
+  [none f3] ep4 step  133 loss 0.1055 VAL macroF1 49.26 predHATE 0/9
+  [none f3] ep4 step  152 loss 0.1178 VAL macroF1 49.26 predHATE 0/9
+  [none f3] ep5 step  171 loss 0.0907 VAL macroF1 49.26 predHATE 0/9
+  [none f3] ep5 step  190 loss 0.1012 VAL macroF1 49.26 predHATE 0/9
+  [none f3] ep5 step  195 loss 0.0970 VAL macroF1 49.26 predHATE 0/9
+  elapsed 2.7 min, eta 10.9 min
+
+--- arm=none fold=4: train 1229 -> 1229 (HATE 37 -> 37, 3.0%)   val 307 (hateful 10)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 23837.40it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [none f4] ep1 step   19 loss 0.4524 VAL macroF1 49.17 predHATE 0/10
+  [none f4] ep1 step   38 loss 0.2824 VAL macroF1 49.17 predHATE 0/10
+  [none f4] ep2 step   57 loss 0.1680 VAL macroF1 49.17 predHATE 0/10
+  [none f4] ep2 step   76 loss 0.1585 VAL macroF1 49.17 predHATE 0/10
+  [none f4] ep3 step   95 loss 0.1150 VAL macroF1 49.17 predHATE 0/10
+  [none f4] ep3 step  114 loss 0.1274 VAL macroF1 49.17 predHATE 0/10
+  [none f4] ep4 step  133 loss 0.1364 VAL macroF1 49.17 predHATE 0/10
+  [none f4] ep4 step  152 loss 0.1177 VAL macroF1 49.17 predHATE 0/10
+  [none f4] ep5 step  171 loss 0.0973 VAL macroF1 49.17 predHATE 0/10
+  [none f4] ep5 step  190 loss 0.1083 VAL macroF1 49.17 predHATE 0/10
+  [none f4] ep5 step  195 loss 0.1056 VAL macroF1 49.17 predHATE 0/10
+  elapsed 3.4 min, eta 10.3 min
+
+--- arm=oversample fold=0: train 1228 -> 1489 (HATE 37 -> 298, 20.0%)   val 308 (hateful 10)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21705.02it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [oversample f0] ep1 step   23 loss 0.5699 VAL macroF1 49.17 predHATE 0/10
+  [oversample f0] ep1 step   46 loss 0.5142 VAL macroF1 49.17 predHATE 0/10
+  [oversample f0] ep2 step   69 loss 0.3522 VAL macroF1 49.17 predHATE 0/10
+  [oversample f0] ep2 step   92 loss 0.3053 VAL macroF1 66.73 predHATE 7/10
+  [oversample f0] ep3 step  115 loss 0.1486 VAL macroF1 58.10 predHATE 11/10
+  [oversample f0] ep3 step  138 loss 0.1014 VAL macroF1 55.59 predHATE 5/10
+  [oversample f0] ep4 step  161 loss 0.0329 VAL macroF1 55.59 predHATE 5/10
+  [oversample f0] ep4 step  184 loss 0.0331 VAL macroF1 55.59 predHATE 5/10
+  [oversample f0] ep5 step  207 loss 0.0085 VAL macroF1 56.15 predHATE 4/10
+  [oversample f0] ep5 step  230 loss 0.0115 VAL macroF1 56.78 predHATE 3/10
+  [oversample f0] ep5 step  235 loss 0.0137 VAL macroF1 56.78 predHATE 3/10
+  elapsed 4.2 min, eta 9.9 min
+
+--- arm=oversample fold=1: train 1229 -> 1489 (HATE 38 -> 298, 20.0%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 28385.19it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [oversample f1] ep1 step   23 loss 0.5737 VAL macroF1 49.26 predHATE 0/9
+  [oversample f1] ep1 step   46 loss 0.5116 VAL macroF1 49.26 predHATE 0/9
+  [oversample f1] ep2 step   69 loss 0.3210 VAL macroF1 49.26 predHATE 0/9
+  [oversample f1] ep2 step   92 loss 0.2818 VAL macroF1 48.92 predHATE 4/9
+  [oversample f1] ep3 step  115 loss 0.1568 VAL macroF1 48.40 predHATE 10/9
+  [oversample f1] ep3 step  138 loss 0.1074 VAL macroF1 53.83 predHATE 10/9
+  [oversample f1] ep4 step  161 loss 0.0400 VAL macroF1 58.09 predHATE 12/9
+  [oversample f1] ep4 step  184 loss 0.0244 VAL macroF1 59.27 predHATE 10/9
+  [oversample f1] ep5 step  207 loss 0.0132 VAL macroF1 54.63 predHATE 8/9
+  [oversample f1] ep5 step  230 loss 0.0105 VAL macroF1 55.08 predHATE 7/9
+  [oversample f1] ep5 step  235 loss 0.0102 VAL macroF1 55.08 predHATE 7/9
+  elapsed 5.1 min, eta 9.4 min
+
+--- arm=oversample fold=2: train 1229 -> 1489 (HATE 38 -> 298, 20.0%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 22755.98it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [oversample f2] ep1 step   23 loss 0.5707 VAL macroF1 49.26 predHATE 0/9
+  [oversample f2] ep1 step   46 loss 0.5062 VAL macroF1 49.26 predHATE 0/9
+  [oversample f2] ep2 step   69 loss 0.3453 VAL macroF1 49.26 predHATE 0/9
+  [oversample f2] ep2 step   92 loss 0.3011 VAL macroF1 59.34 predHATE 1/9
+  [oversample f2] ep3 step  115 loss 0.1715 VAL macroF1 66.73 predHATE 8/9
+  [oversample f2] ep3 step  138 loss 0.1307 VAL macroF1 64.64 predHATE 4/9
+  [oversample f2] ep4 step  161 loss 0.0412 VAL macroF1 59.34 predHATE 1/9
+  [oversample f2] ep4 step  184 loss 0.0391 VAL macroF1 59.34 predHATE 1/9
+  [oversample f2] ep5 step  207 loss 0.0247 VAL macroF1 59.34 predHATE 1/9
+  [oversample f2] ep5 step  230 loss 0.0223 VAL macroF1 59.34 predHATE 1/9
+  [oversample f2] ep5 step  235 loss 0.0219 VAL macroF1 59.34 predHATE 1/9
+  elapsed 5.9 min, eta 8.8 min
+
+--- arm=oversample fold=3: train 1229 -> 1489 (HATE 38 -> 298, 20.0%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 23406.90it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [oversample f3] ep1 step   23 loss 0.5780 VAL macroF1 49.26 predHATE 0/9
+  [oversample f3] ep1 step   46 loss 0.5242 VAL macroF1 49.26 predHATE 0/9
+  [oversample f3] ep2 step   69 loss 0.3179 VAL macroF1 49.26 predHATE 0/9
+  [oversample f3] ep2 step   92 loss 0.2658 VAL macroF1 49.09 predHATE 2/9
+  [oversample f3] ep3 step  115 loss 0.0827 VAL macroF1 48.83 predHATE 5/9
+  [oversample f3] ep3 step  138 loss 0.0735 VAL macroF1 48.83 predHATE 5/9
+  [oversample f3] ep4 step  161 loss 0.0161 VAL macroF1 48.83 predHATE 5/9
+  [oversample f3] ep4 step  184 loss 0.0150 VAL macroF1 49.00 predHATE 3/9
+  [oversample f3] ep5 step  207 loss 0.0079 VAL macroF1 49.09 predHATE 2/9
+  [oversample f3] ep5 step  230 loss 0.0058 VAL macroF1 48.92 predHATE 4/9
+  [oversample f3] ep5 step  235 loss 0.0055 VAL macroF1 48.92 predHATE 4/9
+  elapsed 6.7 min, eta 8.2 min
+
+--- arm=oversample fold=4: train 1229 -> 1490 (HATE 37 -> 298, 20.0%)   val 307 (hateful 10)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 24358.45it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [oversample f4] ep1 step   23 loss 0.5659 VAL macroF1 49.17 predHATE 0/10
+  [oversample f4] ep1 step   46 loss 0.4824 VAL macroF1 49.17 predHATE 0/10
+  [oversample f4] ep2 step   69 loss 0.3248 VAL macroF1 49.17 predHATE 0/10
+  [oversample f4] ep2 step   92 loss 0.2762 VAL macroF1 48.75 predHATE 5/10
+  [oversample f4] ep3 step  115 loss 0.1155 VAL macroF1 48.66 predHATE 6/10
+  [oversample f4] ep3 step  138 loss 0.0828 VAL macroF1 48.92 predHATE 3/10
+  [oversample f4] ep4 step  161 loss 0.0313 VAL macroF1 48.75 predHATE 5/10
+  [oversample f4] ep4 step  184 loss 0.0257 VAL macroF1 49.00 predHATE 2/10
+  [oversample f4] ep5 step  207 loss 0.0139 VAL macroF1 49.00 predHATE 2/10
+  [oversample f4] ep5 step  230 loss 0.0102 VAL macroF1 49.00 predHATE 2/10
+  [oversample f4] ep5 step  235 loss 0.0096 VAL macroF1 49.00 predHATE 2/10
+  elapsed 7.6 min, eta 7.6 min
+
+--- arm=noise fold=0: train 1228 -> 1489 (HATE 37 -> 298, 20.0%)   val 308 (hateful 10)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 25163.30it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [noise f0] ep1 step   23 loss 0.5643 VAL macroF1 49.17 predHATE 0/10
+  [noise f0] ep1 step   46 loss 0.5116 VAL macroF1 49.17 predHATE 0/10
+  [noise f0] ep2 step   69 loss 0.3734 VAL macroF1 49.17 predHATE 0/10
+  [noise f0] ep2 step   92 loss 0.3356 VAL macroF1 55.59 predHATE 5/10
+  [noise f0] ep3 step  115 loss 0.2366 VAL macroF1 67.08 predHATE 17/10
+  [noise f0] ep3 step  138 loss 0.1981 VAL macroF1 58.66 predHATE 10/10
+  [noise f0] ep4 step  161 loss 0.1187 VAL macroF1 59.27 predHATE 9/10
+  [noise f0] ep4 step  184 loss 0.0951 VAL macroF1 61.61 predHATE 13/10
+  [noise f0] ep5 step  207 loss 0.0624 VAL macroF1 58.66 predHATE 10/10
+  [noise f0] ep5 step  230 loss 0.0548 VAL macroF1 53.84 predHATE 9/10
+  [noise f0] ep5 step  235 loss 0.0637 VAL macroF1 53.84 predHATE 9/10
+  elapsed 8.4 min, eta 6.8 min
+
+--- arm=noise fold=1: train 1229 -> 1489 (HATE 38 -> 298, 20.0%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 26839.01it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [noise f1] ep1 step   23 loss 0.5702 VAL macroF1 49.26 predHATE 0/9
+  [noise f1] ep1 step   46 loss 0.5178 VAL macroF1 49.26 predHATE 0/9
+  [noise f1] ep2 step   69 loss 0.3443 VAL macroF1 49.26 predHATE 0/9
+  [noise f1] ep2 step   92 loss 0.3034 VAL macroF1 54.21 predHATE 9/9
+  [noise f1] ep3 step  115 loss 0.1997 VAL macroF1 48.40 predHATE 10/9
+  [noise f1] ep3 step  138 loss 0.1572 VAL macroF1 48.14 predHATE 13/9
+  [noise f1] ep4 step  161 loss 0.0828 VAL macroF1 54.44 predHATE 21/9
+  [noise f1] ep4 step  184 loss 0.0770 VAL macroF1 48.58 predHATE 8/9
+  [noise f1] ep5 step  207 loss 0.0498 VAL macroF1 48.83 predHATE 5/9
+  [noise f1] ep5 step  230 loss 0.0484 VAL macroF1 48.66 predHATE 7/9
+  [noise f1] ep5 step  235 loss 0.0472 VAL macroF1 48.66 predHATE 7/9
+  elapsed 9.2 min, eta 6.1 min
+
+--- arm=noise fold=2: train 1229 -> 1489 (HATE 38 -> 298, 20.0%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 29958.24it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [noise f2] ep1 step   23 loss 0.5732 VAL macroF1 49.26 predHATE 0/9
+  [noise f2] ep1 step   46 loss 0.5180 VAL macroF1 49.26 predHATE 0/9
+  [noise f2] ep2 step   69 loss 0.3548 VAL macroF1 49.26 predHATE 0/9
+  [noise f2] ep2 step   92 loss 0.3181 VAL macroF1 55.58 predHATE 6/9
+  [noise f2] ep3 step  115 loss 0.2052 VAL macroF1 63.02 predHATE 12/9
+  [noise f2] ep3 step  138 loss 0.1786 VAL macroF1 55.58 predHATE 6/9
+  [noise f2] ep4 step  161 loss 0.0893 VAL macroF1 56.14 predHATE 5/9
+  [noise f2] ep4 step  184 loss 0.0848 VAL macroF1 54.63 predHATE 8/9
+  [noise f2] ep5 step  207 loss 0.0497 VAL macroF1 56.14 predHATE 5/9
+  [noise f2] ep5 step  230 loss 0.0482 VAL macroF1 54.21 predHATE 9/9
+  [noise f2] ep5 step  235 loss 0.0480 VAL macroF1 54.21 predHATE 9/9
+  elapsed 10.0 min, eta 5.4 min
+
+--- arm=noise fold=3: train 1229 -> 1489 (HATE 38 -> 298, 20.0%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21655.46it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [noise f3] ep1 step   23 loss 0.5699 VAL macroF1 49.26 predHATE 0/9
+  [noise f3] ep1 step   46 loss 0.5302 VAL macroF1 49.26 predHATE 0/9
+  [noise f3] ep2 step   69 loss 0.3940 VAL macroF1 49.26 predHATE 0/9
+  [noise f3] ep2 step   92 loss 0.3620 VAL macroF1 49.26 predHATE 0/9
+  [noise f3] ep3 step  115 loss 0.2542 VAL macroF1 48.40 predHATE 10/9
+  [noise f3] ep3 step  138 loss 0.2146 VAL macroF1 48.83 predHATE 5/9
+  [noise f3] ep4 step  161 loss 0.1120 VAL macroF1 48.40 predHATE 10/9
+  [noise f3] ep4 step  184 loss 0.0887 VAL macroF1 48.32 predHATE 11/9
+  [noise f3] ep5 step  207 loss 0.0650 VAL macroF1 48.83 predHATE 5/9
+  [noise f3] ep5 step  230 loss 0.0611 VAL macroF1 48.49 predHATE 9/9
+  [noise f3] ep5 step  235 loss 0.0593 VAL macroF1 48.49 predHATE 9/9
+  elapsed 10.8 min, eta 4.6 min
+
+--- arm=noise fold=4: train 1229 -> 1490 (HATE 37 -> 298, 20.0%)   val 307 (hateful 10)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 26895.23it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [noise f4] ep1 step   23 loss 0.5710 VAL macroF1 49.17 predHATE 0/10
+  [noise f4] ep1 step   46 loss 0.5029 VAL macroF1 49.17 predHATE 0/10
+  [noise f4] ep2 step   69 loss 0.3358 VAL macroF1 49.17 predHATE 0/10
+  [noise f4] ep2 step   92 loss 0.3100 VAL macroF1 49.00 predHATE 2/10
+  [noise f4] ep3 step  115 loss 0.1924 VAL macroF1 55.08 predHATE 6/10
+  [noise f4] ep3 step  138 loss 0.1556 VAL macroF1 58.09 predHATE 11/10
+  [noise f4] ep4 step  161 loss 0.0696 VAL macroF1 58.09 predHATE 11/10
+  [noise f4] ep4 step  184 loss 0.0599 VAL macroF1 56.78 predHATE 3/10
+  [noise f4] ep5 step  207 loss 0.0542 VAL macroF1 55.58 predHATE 5/10
+  [noise f4] ep5 step  230 loss 0.0402 VAL macroF1 58.09 predHATE 11/10
+  [noise f4] ep5 step  235 loss 0.0389 VAL macroF1 58.65 predHATE 10/10
+  elapsed 11.7 min, eta 3.9 min
+
+--- arm=both fold=0: train 1228 -> 1489 (HATE 37 -> 298, 20.0%)   val 308 (hateful 10)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 29463.32it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [both f0] ep1 step   23 loss 0.5621 VAL macroF1 49.17 predHATE 0/10
+  [both f0] ep1 step   46 loss 0.5171 VAL macroF1 49.17 predHATE 0/10
+  [both f0] ep2 step   69 loss 0.3444 VAL macroF1 49.17 predHATE 0/10
+  [both f0] ep2 step   92 loss 0.2975 VAL macroF1 59.94 predHATE 8/10
+  [both f0] ep3 step  115 loss 0.1603 VAL macroF1 63.03 predHATE 11/10
+  [both f0] ep3 step  138 loss 0.1218 VAL macroF1 58.10 predHATE 11/10
+  [both f0] ep4 step  161 loss 0.0608 VAL macroF1 54.22 predHATE 8/10
+  [both f0] ep4 step  184 loss 0.0528 VAL macroF1 63.83 predHATE 10/10
+  [both f0] ep5 step  207 loss 0.0171 VAL macroF1 54.63 predHATE 7/10
+  [both f0] ep5 step  230 loss 0.0217 VAL macroF1 55.08 predHATE 6/10
+  [both f0] ep5 step  235 loss 0.0291 VAL macroF1 55.08 predHATE 6/10
+  elapsed 12.5 min, eta 3.1 min
+
+--- arm=both fold=1: train 1229 -> 1489 (HATE 38 -> 298, 20.0%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 28532.68it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [both f1] ep1 step   23 loss 0.5668 VAL macroF1 49.26 predHATE 0/9
+  [both f1] ep1 step   46 loss 0.5397 VAL macroF1 49.26 predHATE 0/9
+  [both f1] ep2 step   69 loss 0.4132 VAL macroF1 49.26 predHATE 0/9
+  [both f1] ep2 step   92 loss 0.3860 VAL macroF1 48.83 predHATE 5/9
+  [both f1] ep3 step  115 loss 0.2776 VAL macroF1 67.00 predHATE 13/9
+  [both f1] ep3 step  138 loss 0.2157 VAL macroF1 55.08 predHATE 7/9
+  [both f1] ep4 step  161 loss 0.1185 VAL macroF1 65.31 predHATE 15/9
+  [both f1] ep4 step  184 loss 0.1199 VAL macroF1 58.65 predHATE 11/9
+  [both f1] ep5 step  207 loss 0.0744 VAL macroF1 53.83 predHATE 10/9
+  [both f1] ep5 step  230 loss 0.0703 VAL macroF1 61.61 predHATE 14/9
+  [both f1] ep5 step  235 loss 0.0710 VAL macroF1 62.29 predHATE 13/9
+  elapsed 13.3 min, eta 2.3 min
+
+--- arm=both fold=2: train 1229 -> 1489 (HATE 38 -> 298, 20.0%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16908.06it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [both f2] ep1 step   23 loss 0.5614 VAL macroF1 49.26 predHATE 0/9
+  [both f2] ep1 step   46 loss 0.4968 VAL macroF1 49.26 predHATE 0/9
+  [both f2] ep2 step   69 loss 0.3538 VAL macroF1 49.26 predHATE 0/9
+  [both f2] ep2 step   92 loss 0.3107 VAL macroF1 63.45 predHATE 5/9
+  [both f2] ep3 step  115 loss 0.1848 VAL macroF1 67.95 predHATE 12/9
+  [both f2] ep3 step  138 loss 0.1429 VAL macroF1 69.25 predHATE 6/9
+  [both f2] ep4 step  161 loss 0.0610 VAL macroF1 69.25 predHATE 6/9
+  [both f2] ep4 step  184 loss 0.0597 VAL macroF1 72.49 predHATE 4/9
+  [both f2] ep5 step  207 loss 0.0285 VAL macroF1 69.25 predHATE 6/9
+  [both f2] ep5 step  230 loss 0.0271 VAL macroF1 69.25 predHATE 6/9
+  [both f2] ep5 step  235 loss 0.0281 VAL macroF1 69.25 predHATE 6/9
+  elapsed 14.1 min, eta 1.6 min
+
+--- arm=both fold=3: train 1229 -> 1489 (HATE 38 -> 298, 20.0%)   val 307 (hateful 9)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 29319.46it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [both f3] ep1 step   23 loss 0.5746 VAL macroF1 49.26 predHATE 0/9
+  [both f3] ep1 step   46 loss 0.5397 VAL macroF1 49.26 predHATE 0/9
+  [both f3] ep2 step   69 loss 0.3569 VAL macroF1 49.26 predHATE 0/9
+  [both f3] ep2 step   92 loss 0.3233 VAL macroF1 48.49 predHATE 9/9
+  [both f3] ep3 step  115 loss 0.1930 VAL macroF1 47.88 predHATE 16/9
+  [both f3] ep3 step  138 loss 0.1591 VAL macroF1 48.92 predHATE 4/9
+  [both f3] ep4 step  161 loss 0.0723 VAL macroF1 48.75 predHATE 6/9
+  [both f3] ep4 step  184 loss 0.0648 VAL macroF1 48.49 predHATE 9/9
+  [both f3] ep5 step  207 loss 0.0378 VAL macroF1 48.58 predHATE 8/9
+  [both f3] ep5 step  230 loss 0.0357 VAL macroF1 48.75 predHATE 6/9
+  [both f3] ep5 step  235 loss 0.0352 VAL macroF1 48.75 predHATE 6/9
+  elapsed 15.0 min, eta 0.8 min
+
+--- arm=both fold=4: train 1229 -> 1490 (HATE 37 -> 298, 20.0%)   val 307 (hateful 10)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 27621.50it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [both f4] ep1 step   23 loss 0.5714 VAL macroF1 49.17 predHATE 0/10
+  [both f4] ep1 step   46 loss 0.5026 VAL macroF1 49.17 predHATE 0/10
+  [both f4] ep2 step   69 loss 0.3509 VAL macroF1 49.17 predHATE 0/10
+  [both f4] ep2 step   92 loss 0.3170 VAL macroF1 49.17 predHATE 0/10
+  [both f4] ep3 step  115 loss 0.2174 VAL macroF1 55.08 predHATE 6/10
+  [both f4] ep3 step  138 loss 0.1643 VAL macroF1 53.48 predHATE 10/10
+  [both f4] ep4 step  161 loss 0.0678 VAL macroF1 53.48 predHATE 10/10
+  [both f4] ep4 step  184 loss 0.0654 VAL macroF1 56.78 predHATE 3/10
+  [both f4] ep5 step  207 loss 0.0426 VAL macroF1 56.14 predHATE 4/10
+  [both f4] ep5 step  230 loss 0.0376 VAL macroF1 55.58 predHATE 5/10
+  [both f4] ep5 step  235 loss 0.0392 VAL macroF1 55.58 predHATE 5/10
+  elapsed 15.6 min, eta 0.0 min
+
+========================================================================
+CV SUMMARY — macro-F1 (HATE = hateful) at the LAST step, mean over 5 folds
+========================================================================
+  arm         macro-F1 ± sd     hate R  hate P  predHATE/gold
+  none         49.22 ±  0.05     0.0%    0.0%      0/47
+  oversample   53.82 ±  4.69     6.4%   29.5%     17/47
+  noise        52.77 ±  4.27     8.2%    8.4%     44/47
+  both         58.19 ±  7.82    17.3%   21.9%     36/47
+
+  SELECTED ARM: both   (CV macro-F1 58.19 ± 7.82)
+
+========================================================================
+SAVED /mnt/ssd/nlp/Group6_HateSpeech/artifacts/native_v4/cv_results.json
+========================================================================
