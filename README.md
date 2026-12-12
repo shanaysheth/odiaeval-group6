@@ -6,6 +6,9 @@ on what the benchmark actually measures.
 **Course:** NLP, Prof. Manoranjan Dash
 **Group 6:** Shanay Sheth (lead), Riya Lodha, Neil Sonavne, Aryan Daga
 
+**Final report:** [`report/Group6_OdiaEval_Report.pdf`](report/Group6_OdiaEval_Report.pdf)
+(LaTeX source in [`report/latex/`](report/latex/)) · **Slides:** [`presentation/`](presentation/)
+
 ---
 
 ## Result
@@ -75,6 +78,9 @@ labels correlate strongly with sentence form. See `report/` for the full analysi
 | 9 MT diagnostics | `analysis.py` | — |
 | 10 Native evaluation + gap | `native_eval.py` | 51.22 native macro-F1 |
 | 11 Gap decomposition (post-hoc) | `native_gap_decomposition.py` | prevalence vs. behaviour |
+| 12 Native training, CV-selected (extra) | `nv2_1_cv.py`, `nv2_2_final.py`, `nv2_3_test.py` | `artifacts/native_v2/` |
+| 13 Native training, Task 1 recipe (official Step 3) | `nv3_task1_recipe.py` | 49.76 native macro-F1 |
+| 14 Hateful-class augmentation (extra) | `nv4_augment.py` | 49.39 native macro-F1 |
 
 Pinned artefacts:
 
@@ -124,6 +130,34 @@ harness (section D) picks the wrong columns on this file and should not be used 
 
 ---
 
+## Training on native data (Step 3)
+
+Fine-tuning IndicBERTv2 on the course's native training split with the Task 1 recipe
+(LR 2e-5, batch 32, 5 epochs, max length 256, AdamW wd 0.01, 10% warmup, best-validation
+checkpoint) and scoring the native test set once:
+
+| Run | Native test macro-F1 |
+|---|---:|
+| Step 1 model, no native training (Step 2) | 51.22 |
+| **Step 3: native training, Task 1 recipe** (seeds 42, 43, 44) | **49.76** (identical on all three seeds) |
+| Hateful-class augmentation | 49.39 |
+
+All three Step 3 seeds predict no HATE on the test set, so the score equals the
+majority-class floor. The native training split has only 47 hateful comments, 42 from
+annotator A and 5 from annotator B, so the model has almost nothing to learn the class
+from. Seed outputs are in `artifacts/native_v3/`, `artifacts/native_v3_seed43/` and
+`artifacts/native_v3_seed44/`. To reproduce another seed:
+
+```bash
+cd src
+NV3_SEED=43 python nv3_task1_recipe.py
+```
+
+The training seed changes; the train/validation split stays at seed 42. The full write-ups
+are `report/Group6_OdiaEval_Report.pdf` (final), plus the earlier notes in `report/*.md`.
+
+---
+
 ## Correctness measures
 
 These exist because each one guards a failure that would silently invalidate the result.
@@ -158,10 +192,10 @@ Compute: ~13 min acquisition, ~1.5 min teacher scoring (138k rows), ~27 min fine
 
 - Deduplication is normalised exact-match, not MinHash/LSH — paraphrases survive. A
   deliberate simplification under time constraint.
-- Single seed, single run. No variance estimate.
+- Step 1 (benchmark reproduction) is a single seed and a single run, so it has a bootstrap interval but no seed variance. Step 3 was run on three seeds.
 - One dataset variant; no source-matched ablation.
-- Human agreement (κ) not measured — the teacher's labels are unvalidated against human
-  judgement.
+- Human agreement (κ) not measured. The teacher's labels are unvalidated against human
+  judgement, and no native comment was labelled by both annotators, so κ cannot be computed there either.
 - The HATE class is nearly absent from `Dolly_T` (65 of 2,551), so per-source results for
   that subset are not meaningful.
 - The native set has 10 hateful comments and a single annotator; script, domain, and

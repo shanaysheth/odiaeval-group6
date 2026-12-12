@@ -39,8 +39,9 @@ import os
 ROOT = Path(__file__).resolve().parents[1]
 TRAIN_FILE = ROOT / "data" / "native_v2" / "native_train.jsonl"
 TEST_FILE = ROOT / "data" / "native_v2" / "native_test.jsonl"
-ART = ROOT / "artifacts" / "native_v3"; ART.mkdir(parents=True, exist_ok=True)
-CKPT = ROOT / "checkpoints" / "native_v3" / "best"
+RUN_SEED = int(os.environ.get("NV3_SEED", "42"))   # training seed; split stays seed 42
+ART = ROOT / "artifacts" / ("native_v3" if RUN_SEED == 42 else f"native_v3_seed{RUN_SEED}"); ART.mkdir(parents=True, exist_ok=True)
+CKPT = ROOT / "checkpoints" / ("native_v3" if RUN_SEED == 42 else f"native_v3_seed{RUN_SEED}") / "best"
 OUT = ART / "results.json"
 if OUT.exists() and "--force" not in sys.argv:
     sys.exit(f"{OUT} exists — this run has already read the test set. Not re-running.")
@@ -49,7 +50,7 @@ TRAIN = {   # identical to Task 1 (finetune_5ep.py)
     "model": os.environ.get("NV3_MODEL", "ai4bharat/IndicBERTv2-MLM-only"),
     "max_length": 256, "batch_size": 32, "eval_batch_size": 128, "lr": 2e-5,
     "epochs": 5, "warmup_frac": 0.10, "weight_decay": 0.01, "max_grad_norm": 1.0,
-    "evals_per_epoch": 2, "seed": 42,
+    "evals_per_epoch": 2, "seed": RUN_SEED,
 }
 VAL_FRAC = 1 / 9
 SEED = TRAIN["seed"]
@@ -91,7 +92,7 @@ pool = pool.sort_values("id").drop_duplicates("dedup_group", keep="first").reset
 print(f"  train pool {n_in:,} -> {len(pool):,} after Task 1 dedup (removed {n_in - len(pool)})")
 pool["y"] = (pool.label_raw == "hateful").astype(int)
 
-tr, va = train_test_split(pool, test_size=VAL_FRAC, stratify=pool.label_raw, random_state=SEED)
+tr, va = train_test_split(pool, test_size=VAL_FRAC, stratify=pool.label_raw, random_state=42)
 tr, va = tr.reset_index(drop=True), va.reset_index(drop=True)
 assert not set(tr.dedup_group) & set(va.dedup_group)
 for name, d in (("train", tr), ("validation", va)):
@@ -196,7 +197,7 @@ gold = te["label"].values
 prim = bin_metrics(gold == "hateful", pred)
 sens = bin_metrics(np.isin(gold, ["hateful", "offensive"]), pred)
 
-rng, bp = np.random.RandomState(SEED), []
+rng, bp = np.random.RandomState(42), []
 yp = (gold == "hateful").astype(int)
 for _ in range(2000):
     i = rng.randint(0, len(te), len(te)); bp.append(bin_metrics(yp[i], pred[i])["macro_f1"])

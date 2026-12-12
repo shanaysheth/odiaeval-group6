@@ -1,0 +1,426 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------
+% Format required by the course guidelines: single column, 11 pt,
+% single spacing, 6--8 pages (main body), references and appendix
+% after the main body.
+% ---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\setlength{\parskip}{3pt}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\gl}{\textsuperscript{\dag}}
+\newcommand{\HATE}{\textsc{hate}}
+\newcommand{\NONHATE}{\textsc{non\_hate}}
+
+\title{\textbf{OdiaEval: Odia Hate-Speech Detection}\\[2pt]
+\large Does a score earned on machine-translated Odia carry over to real Odia comments?}
+\author{Group 6: Shanay Sheth, Riya Lodha, Neil Sonavne, Aryan Daga\\[2pt]
+\small DTSC422 Natural Language Processing \quad Instructor: Prof.\ Manoranjan Dash\\
+\small FLAME University, Pune}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+% ===============================================================
+\begin{abstract}
+\noindent Most Odia evaluation data is machine-translated English. We ask whether a hate-speech classifier that matches the published score on such data also works on Odia that people actually write. We fine-tuned IndicBERTv2 on the IndicAlign benchmark, whose Odia text is translated and whose labels come from an English teacher model. It reached 90.02 macro-F1 (target 90.94). On 1,034 native Odia YouTube comments the same model scored 51.22, a gap of 38.80 points (95\% CI 35.04--42.21). Most of the gap reflects the far lower share of hate in real comments, but recall still fell from 90.39\% to 50.00\% at an unchanged false-alarm rate. Reading all 107 false alarms shows the model reacting to place, community and religious words. Fine-tuning on native comments gave 49.76, the score of predicting no hate at all, partly because the training and test labels come from annotators with very different thresholds for ``hateful''.
+\end{abstract}
+
+% ===============================================================
+\section{Introduction}
+\label{sec:intro}
+
+Hate-speech detection decides whether a piece of text attacks people for who they are. It needs labelled data in the language being moderated, and for many Indian languages such data is scarce. A common shortcut is to translate English datasets with a machine-translation (MT) system and to copy their labels \citep{khan-etal-2024-indicllmsuite}. Translated text, however, differs from text written directly in a language. It tends to be more literal and more formal, and models trained or evaluated on it can pick up the artefacts of translation instead of the task \citep{artetxe-etal-2020-translation}. We call this mismatch \emph{translationese}. A model can score well on a translated benchmark and still fail on native text.
+
+Translationese matters especially for hate speech. Hate is often implicit, local and informal, and on Indian social media it is frequently romanized or code-mixed \citep{bohra-etal-2018-dataset,mohapatra-etal-2021-odia}, none of which survives translation from English chatbot prompts. Classifiers also over-react to identity words such as religions or nationalities \citep{dixon-etal-2018-measuring,rottger-etal-2021-hatecheck}, a shortcut that a translated benchmark built from attacks on named groups may strengthen.
+
+\paragraph{Research question.} \emph{Does an Odia hate-speech classifier that reproduces the published score on machine-translated Odia keep that performance on native Odia YouTube comments, and does fine-tuning on native comments close the gap?}
+
+\paragraph{Answer in brief.} No, on both counts (90.02 $\rightarrow$ 51.22 $\rightarrow$ 49.76 macro-F1). Most of the drop reflects the lower share of hate in real comments, but a real behavioural change remains: half of the hateful comments are missed, and false alarms concentrate on harmless mentions of places, communities and religion.
+
+\needspace{6\baselineskip}\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*]
+  \item A leakage-controlled reproduction of the IndicAlign hate-speech benchmark with IndicBERTv2: 90.02 macro-F1 against a target of 90.94 (\cref{sec:method,sec:results}).
+  \item A measurement of the translationese gap on native Odia comments (38.80 points), split into a part explained by prevalence (35.54 points) and a part explained by changed behaviour (3.25 points). A prevalence-free measure, balanced accuracy, still shows a 20.24-point gap (\cref{sec:results}).
+  \item Evidence that native fine-tuning fails mainly for data reasons. The training set has 47 hateful comments, 42 of them from one annotator, while the test set was labelled entirely by a second annotator who marks under 1\% of comments as hateful (\cref{sec:data,sec:results}).
+  \item A manual error analysis of all 107 Step 2 false alarms and all 5 missed hateful comments, grouped into six patterns. It shows an identity-word shortcut that a model trained on native comments largely removes (\cref{sec:errors}).
+\end{enumerate}
+
+% ===============================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{The benchmark and how its Odia was produced.} The course benchmark \citep{odiaeval-spec} uses three configurations of IndicAlign \citep{khan-etal-2024-indicllmsuite,indicalign-hf}: \texttt{Toxic\_Matrix}, \texttt{HHRLHF\_T} and \texttt{Dolly\_T}. HH-RLHF-Translated derives from the human-written harmful prompts of HH-RLHF \citep{bai-etal-2022-hhrlhf}; Toxic Matrix is a toxic-prompt set \emph{generated synthetically} by a language model \citep{khan-etal-2024-indicllmsuite}; \texttt{Dolly\_T} translates the human-written Dolly-15k instructions \citep{conover-etal-2023-dolly}. Translations were produced with IndicTrans2 \citep{gala-etal-2023-indictrans2,indicalign-hf}; no Odia speaker wrote or labelled this text. Following the course specification, hate labels are obtained by \emph{weak supervision}. An English RoBERTa classifier \citep{liu-etal-2019-roberta} trained on the Dynabench hate data \citep{vidgen-etal-2021-learning,teacher-hf} scores each aligned English prompt, and its label is copied to the Odia translation. The student model is IndicBERTv2 \citep{doddapaneni-etal-2023-towards,indicbertv2-hf}, a BERT-style encoder \citep{devlin-etal-2019-bert} pre-trained on 24 Indian languages. The target of 90.94 macro-F1 is given in the course specification.
+
+\paragraph{Translationese.} \citet{artetxe-etal-2020-translation} show that translating training or test data introduces artefacts that change the measured performance of cross-lingual models, enough to revise earlier conclusions. We apply this concern to a translated \emph{benchmark} compared against native social-media text.
+
+\paragraph{Hate and offensive language.} Separating hate from merely offensive language is a central difficulty, and lexical cues give low precision \citep{davidson-etal-2017-automated}. Identity terms cause false positives \citep{dixon-etal-2018-measuring}, and functional tests expose weaknesses in strong transformers that held-out accuracy hides \citep{rottger-etal-2021-hatecheck}. Annotators add their own biases, which models then reproduce \citep{sap-etal-2019-risk}.
+
+\paragraph{Indian-language and code-mixed hate speech.} HASOC created hate and offensive-content data for Hindi, German and English \citep{mandl-etal-2019-hasoc}; MACD provides about 150K annotated abusive comments in five Indian languages, not including Odia \citep{gupta-etal-2022-macd}. \citet{bohra-etal-2018-dataset} annotated code-mixed Hindi--English tweets, and \citet{mohapatra-etal-2021-odia} labelled English--Odia code-mixed Facebook comments as hate, offensive or neither.
+
+\paragraph{Annotator subjectivity.} \citet{rottger-etal-2022-two} distinguish \emph{descriptive} annotation, which records annotators' differing beliefs, from \emph{prescriptive} annotation, which enforces one guideline, and argue that datasets should commit to one. \citet{davani-etal-2022-dealing} show that systematic disagreement carries information lost by majority voting.
+
+\paragraph{The gap we fill.} Earlier Odia hate-speech work trains and tests on native data, and translationese studies focus on other tasks. We reproduce the official translated Odia benchmark, measure its transfer to native YouTube comments, separate prevalence from behaviour, show by manual analysis \emph{which} inputs drive the failure, and trace a negative native fine-tuning result to the annotation.
+
+% ===============================================================
+\section{Data}
+\label{sec:data}
+
+\Cref{tab:data} summarises every dataset used. The two native files were provided by the course \citep{odiaeval-spec}. All comments are from YouTube and carry a three-way label: \emph{hateful}, \emph{offensive} or \emph{neither}.
+
+\begin{table}[t]
+\centering\small
+\caption{Datasets. Native rows give label counts as hateful / offensive / neither. ``Romanized'' means Odia written in Latin letters.}
+\label{tab:data}
+\begin{tabularx}{\textwidth}{@{}lrXl@{}}
+\toprule
+Dataset & Size & Labels and composition & Role \\
+\midrule
+IndicAlign (3 configs) & 138{,}032 & English prompt + IndicTrans2 Odia translation; 90{,}352 Toxic Matrix, 32{,}669 HH-RLHF-T, 15{,}011 Dolly-T & Benchmark source \\
+Benchmark after cleaning & 37{,}846 & 18{,}923 \HATE{} / 18{,}923 \NONHATE{} (teacher labels); split 30{,}336 / 3{,}793 / 3{,}717 & Step 1 train / val / test \\
+Native train & 1{,}590 & 47 / 121 / 1{,}422; Annotator A 540 rows, Annotator B 1{,}050 rows; 1{,}316 romanized, 251 Odia script, 23 mixed; 473 videos & Step 3 training \\
+Native test & 1{,}034 & 10 / 33 / 991; all labelled by Annotator B; 891 romanized, 125 Odia script, 18 mixed; 275 videos & Steps 2 and 3 test \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Native test and training sets.} The test set has 1,034 comments: 10 hateful (0.97\%), 33 offensive, and 891 (86.17\%) romanized, whereas the benchmark is Odia script only. The training set has 1,590 comments: 47 hateful (2.96\%) and 121 offensive; the median comment is 12 IndicBERTv2 tokens (90th percentile 30).
+
+\paragraph{Annotation process.} Each comment in the files carries one label and one annotator ID, with timestamps; no comment has more than one label. No written labelling guidelines were provided with the data. Annotator A labelled 540 training comments; Annotator B labelled the other 1,050 training comments and all 1,034 test comments. They used ``hateful'' at very different rates. A marked 42 of 540 comments as hateful (7.78\%), while B marked 5 of 1,050 (0.48\%) in the training set and 10 of 1,034 (0.97\%) in the test set. As a result, 42 of the 47 hateful training examples come from A, but the model is tested only against B's labels.
+
+\paragraph{Agreement ($\kappa$).} Cohen's $\kappa$ \citep{cohen-1960-coefficient} requires items labelled by both annotators. We checked: no comment in either file was labelled by both A and B, so $\kappa$ cannot be computed. The difference in label rates above is therefore our only evidence about consistency between the annotators, and it is indirect. It could come from different thresholds for ``hateful'' or from different comments being assigned to each annotator.
+
+\paragraph{Train--test overlap check.} We compared the two files by comment ID and by normalised text (Unicode NFC, lower-cased, whitespace collapsed). There are 0 shared IDs and 0 shared texts. The files do share 204 source videos, so the two sets are not independent in topic.
+
+% ===============================================================
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=2.6mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=13mm, text width=19mm, inner sep=1.5pt, fill=#1},
+  box/.default=white, arr/.style={-{Stealth[length=1.6mm]}}]
+\node[box=blue!6] (a) {IndicAlign: English prompt + Odia (IndicTrans2)\\138{,}032};
+\node[box=blue!6, right=of a] (b) {Quality gates (length, script purity)\\137{,}954};
+\node[box=blue!6, right=of b] (c) {English teacher: $p\geq0.90$ / $p\leq0.05$\\123{,}833};
+\node[box=blue!6, right=of c] (d) {Dedup, balance, hash split\\37{,}846};
+\node[box=blue!15, right=of d] (e) {\textbf{Step 1}: fine-tune IndicBERTv2; test 3{,}717};
+\node[box=red!8, right=of e] (f) {\textbf{Step 2}: same model on native test (1{,}034)};
+\node[box=gray!12, right=of f] (g) {\textbf{Step 3}: new model on native train; test once};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f);
+\end{tikzpicture}
+\caption{Pipeline. Blue: benchmark construction and Step 1. Red: Step 2 reuses the Step 1 model unchanged. Grey: Step 3 trains a new model on native comments and tests it once.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Model.} All three steps fine-tune \texttt{ai4bharat/IndicBERTv2-MLM-only} \citep{doddapaneni-etal-2023-towards,indicbertv2-hf} with a linear classification head, using Hugging Face Transformers \citep{wolf-etal-2020-transformers}.
+
+\paragraph{Benchmark construction (Step 1 data).} \Cref{fig:pipeline} shows the pipeline, which follows the course specification \citep{odiaeval-spec}. We stream the Odia (\texttt{ory\_Orya}) user prompts and their English (\texttt{eng\_Latn}) originals. We never use assistant responses. Quality gates remove 60 overlong prompts and 18 whose Odia text is less than 60\% Odia script. The teacher \nolinkurl{facebook/roberta-hate-speech-dynabench-r4-target} \citep{vidgen-etal-2021-learning,teacher-hf} scores the English prompt. A prompt becomes \HATE{} if $p\geq0.90$ and \NONHATE{} if $p\leq0.05$, and the 14,121 prompts in between are discarded. Exact duplicates of normalised Odia text are grouped (19,772 rows removed) \emph{before} splitting. The classes are then balanced at 18,923 each and split by a hash of the duplicate group with seed 42. This makes sure that no duplicate group appears in two splits.
+
+\paragraph{Leakage and correctness controls.} The English prompt, from which the labels were computed, never enters a training tensor. A \emph{canary} check confirms the teacher's label order is not inverted (an obviously hateful sentence must score high, a harmless one low). Selection uses validation macro-F1 only; each test set is read once from the reloaded best checkpoint; no test labels inform training, selection or thresholds; decisions are argmax.
+
+\paragraph{Steps 1--3.}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Step 1 (translated test).} Train on the 30,336 benchmark training examples, select on the 3,793 validation examples, and evaluate on the 3,717 held-out test examples.
+  \item \textbf{Step 2 (native test, before native fine-tuning).} Apply the frozen Step 1 model to the 1,034 native test comments. The label mapping was fixed before predicting: \emph{hateful}~$\rightarrow$~\HATE{}, \emph{offensive} and \emph{neither}~$\rightarrow$~\NONHATE{}. As a sensitivity check we also report \emph{hateful} + \emph{offensive}~$\rightarrow$~\HATE{}.
+  \item \textbf{Step 3 (native test, after native fine-tuning).} Start a fresh IndicBERTv2 and train it on native comments with exactly the Step 1 recipe, as the course required. The 1,590 training comments shrink to 1,536 after the same normalised deduplication. A stratified 1/9 validation split (seed 42) leaves 1,365 for training (42 hateful) and 171 for validation (5 hateful).
+\end{itemize}
+
+\paragraph{Hyperparameters and seeds.} Steps 1 and 3 share one recipe: learning rate $2\times10^{-5}$, batch size 32, 5 epochs, maximum length 256, AdamW \citep{loshchilov-hutter-2019-decoupled} with weight decay 0.01, linear schedule with 10\% warm-up, gradient clipping at 1.0, unweighted cross-entropy, and validation twice per epoch keeping the best macro-F1 checkpoint. Seed 42 controls \texttt{random}, NumPy, PyTorch and the splits. Step 1 ran on a Tesla T4 (Colab), Step 3 on an RTX A4500 (\cref{tab:config}).
+
+\paragraph{Metrics.} The primary metric is macro-F1, the mean of the per-class $F_1 = 2\,TP/(2\,TP+FP+FN)$ for \HATE{} and \NONHATE{}. We also report hate precision, recall (true-positive rate, TPR), false-positive rate (FPR) and balanced accuracy $(\text{TPR}+1-\text{FPR})/2$, which does not depend on prevalence. On the native set, predicting \NONHATE{} for every comment scores 49.76, and macro-F1 falls with prevalence even at fixed TPR and FPR.
+
+\paragraph{Prevalence decomposition.} We recompute the Step 1 model's macro-F1 from its translated-test TPR and FPR at the native prevalence (0.97\%). The drop to this value is the part of the gap due to prevalence; the rest is due to changed behaviour. This analysis was added after seeing the test results.
+
+\paragraph{Statistics.} Confidence intervals are 95\% percentile bootstrap intervals \citep{berg-kirkpatrick-etal-2012-empirical}. Single-system intervals and the Step 1 vs.\ Step 2 gap use 2,000 resamples with seed 42; the two test sets are resampled independently. Paired comparisons on the native test set (Step 2 vs.\ Step 3, augmentation vs.\ Step 3) use a paired bootstrap of the macro-F1 difference (10,000 resamples, seed 42) and an exact McNemar test on per-comment correctness \citep{dietterich-1998-approximate}. With only 10 hateful test comments, every native-set comparison has low statistical power \citep{card-etal-2020-little}.
+
+\paragraph{Changes from the original plan.} Steps 1 and 2 used one seed, so we report bootstrap CIs in place of the mean $\pm$ sd the guidelines ask for; the official Step 3 was repeated with seeds 42, 43 and 44. Step 3 had three versions: (i) our first design, a class-weighted three-label model with settings chosen by 5-fold cross-validation and a three-seed ensemble; (ii) the Step 1 recipe, which the course then required and which is the \emph{official} Step 3; (iii) the official recipe plus augmentation of the hateful class, at the instructor's suggestion. Each reads the test set once; (i) and (iii) are in \cref{tab:extra}.
+
+% ===============================================================
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+\centering\small
+\caption{Main results (macro-F1 $\times100$, \HATE{} = hateful). The guidelines ask for mean $\pm$ sd over seeds. Steps 1 and 2 were run with one seed, so we report the 95\% bootstrap CI instead. Step 3 was trained with seeds 42, 43 and 44; all three give identical predictions, so the CI is the same for each.}
+\label{tab:main}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Step 1: translated test & Step 2: native, before & Step 3: native, after \\
+\midrule
+Macro-F1 & 90.02 & 51.22 & 49.76 \\
+mean $\pm$ sd (seeds) & n/a (1 seed) & n/a (1 seed) & 49.76 $\pm$ 0.00 (3 seeds) \\
+95\% CI & [89.05, 90.98] & [47.94, 54.88] & [49.59, 49.88] \\
+Test size (hateful) & 3{,}717 (1{,}853) & 1{,}034 (10) & 1{,}034 (10) \\
+\HATE{} precision / recall & 89.67 / 90.39 & 4.46 / 50.00 & 0.00 / 0.00 \\
+Predicted \HATE{} & 1{,}868 & 112 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/main_results.pdf}
+\caption{Macro-F1 for the three steps, with 95\% bootstrap CIs. The dashed line is the score of predicting \NONHATE{} for every native comment (49.76). Step 3 sits exactly on it.}
+\label{fig:main}
+\end{figure}
+
+\paragraph{Step 1: the reproduction succeeds.} The model reaches 90.02 macro-F1 on the translated test set (\cref{tab:main}), 0.92 below the target of 90.94 and within the course's $\pm2$ band, with 193 false positives and 178 false negatives out of 3,717. A character n-gram logistic-regression baseline reaches 83.21 on the same split (\cref{app:diag}), so most of the benchmark score is available from surface features alone.
+
+\paragraph{Step 2: a large drop on native comments.} The same model scores 51.22 on native comments, a translationese gap of 38.80 points (95\% CI 35.04--42.21; normal approximation to the bootstrap, $z = 21.2$, $p < 0.001$). It flags 112 comments as hateful, of which only 5 are hateful. It misses the other 5. Under the sensitivity mapping it scores 53.62 (CI 49.99--57.69). It flags 18.40\% of Odia-script comments but 9.88\% of romanized ones (\cref{tab:script}).
+
+\paragraph{How much of the gap is prevalence?} Hate is 49.85\% of the translated test set but 0.97\% of the native set. The false-positive rate barely moves (10.35\% vs.\ 10.45\%); recall falls from 90.39\% to 50.00\% (95\% CI 23.66--76.34). With its translated-test TPR and FPR, the Step 1 model would score only 54.47 at native prevalence, so 35.54 of the 38.80 points arise with no change in behaviour and 3.25 reflect the recall drop. Balanced accuracy, which ignores prevalence, falls from 90.02 to 69.78 (a 20.24-point gap). The macro-F1 gap overstates the behavioural change, but the change is real.
+
+\paragraph{Step 3: native fine-tuning collapses to ``never hate''.} With each of seeds 42, 43 and 44, the model trained on native comments predicts \NONHATE{} for every test comment. Its score of 49.76 is identical to the all-\NONHATE{} baseline (\cref{fig:main}). The collapse is visible in training: for all three seeds, no \HATE{} predictions at any of the 11 validation checks, with the best validation macro-F1 (49.26) at the first check. With 42 hateful examples in 1,365 (3.08\%) and an unweighted loss, the majority class minimises training loss.
+
+\begin{table}[t]
+\centering\small
+\caption{Significance of the headline comparisons on macro-F1 ($\times100$). $\Delta$ = second system minus first. McNemar is computed on per-comment correctness ($b$: only the first system is right; $c$: only the second is right).}
+\label{tab:sig}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Comparison & $\Delta$ & 95\% CI & McNemar $b$ / $c$ & $p$ \\
+\midrule
+Step 1 $\rightarrow$ Step 2 (different test sets) & $-38.80$ & [$-42.21$, $-35.04$] & n/a (unpaired) & $<0.001$ \\
+Step 2 $\rightarrow$ Step 3 (paired) & $-1.46$ & [$-5.25$, $+1.83$] & 5 / 107 & $5.4\times10^{-26}$ \\
+Step 3 $\rightarrow$ Step 3 + augmentation (paired) & $-0.37$ & [$-0.57$, $-0.20$] & 15 / 0 & $6.1\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Is Step 3 better or worse than Step 2?} In macro-F1 we cannot tell: the paired difference is $-1.46$ (CI $-5.25$ to $+1.83$; \cref{tab:sig}). Per-comment correctness differs strongly ($p = 5.4\times10^{-26}$), because Step 3 is right on Step 2's 107 false alarms and wrong on the 5 hateful comments Step 2 caught. That comes from no longer predicting hate, so it is not an improvement.
+
+\paragraph{Additional native-training experiments.} \Cref{tab:extra} (appendix) reports the two other Step 3 versions. The class-weighted three-label model, chosen by 5-fold cross-validation (mean 60.31 $\pm$ 4.37 on the training folds), also predicts no hateful comments on the test set as a three-seed ensemble, scoring 49.76. It does, however, detect abusive comments as ``offensive''. Under the sensitivity mapping it scores 62.39 (CI 55.79--68.52), above the 53.62 of the benchmark model. Augmentation raised hate to 20.01\% of the training set and made the model predict \HATE{} again. All 15 of its hateful predictions on the test set were wrong, giving 49.39. That is a small, statistically significant loss against Step 3 (\cref{tab:sig}). No native-trained run found any of the 10 hateful test comments in its primary (ensemble or single-model) prediction.
+
+
+
+\paragraph{Why native training fails: the annotators.} Cross-validation on the training file gave the first sign, before the test set was used. Pooled over five folds, the class-weighted model predicted \emph{hateful} for 22 of Annotator A's 540 comments and for none of Annotator B's 1,050 comments (\cref{app:cv}). Almost all of the hateful signal in training comes from A (42 of 47 examples). The test set is labelled entirely by B, who marks under 1\% of comments as hateful. A model that learns A's notion of ``hateful'' is graded against B's. The data cannot tell us whether A and B disagree in definition or simply saw different comments, because no comment was double-annotated (\cref{sec:data}). Either way, the native data offers too few, inconsistently sourced hateful examples to learn from. In the terms of \citet{rottger-etal-2022-two}, the data is neither clearly descriptive nor clearly prescriptive.
+
+% ===============================================================
+\section{Error Analysis}
+\label{sec:errors}
+
+\paragraph{Procedure.} The guidelines suggest reading items Step 2 got wrong and Step 3 got right. Since Step 3 never predicts \HATE{}, these are exactly Step 2's 107 false alarms; we read all of them, plus the 5 missed hateful comments, and assigned each to one pattern by what it is about. Patterns and glosses (marked \gl) are our own reading, not checked by a second Odia speaker. To avoid the trivial ``never hate'' explanation, we compare against the class-weighted native model (\cref{tab:extra}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/false_alarms.pdf}
+\caption{The 107 Step 2 false alarms by pattern (pink). Green: comments where the class-weighted native model's three-way label matches the gold label (91 of 107).}
+\label{fig:fa}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Patterns in the 107 Step 2 false alarms, with examples. Gold labels are ``neither'' unless stated. $p$ = Step 2 probability of \HATE{}. Emojis omitted.}
+\label{tab:patterns}
+\begin{tabularx}{\textwidth}{@{}lcX@{}}
+\toprule
+Pattern & Count & Examples (Step 2 $p$) \\
+\midrule
+Praise, thanks, requests & 50 & ``Very nyc mam'' (0.54); ``Super bro continue'' (0.64); ``Bahut sundar voice didi'' -- \emph{such a beautiful voice, sister}\gl{} (0.90) \\
+Place, language, community & 25 & ``bro are you from odisha'' (0.99); ``Same goes for our Assam'' (0.97); ``In west Bengal we called it `Ambubachi''' (0.94) \\
+Banter, slang, laughter & 13 & ``Ma bhai it's soo funny'' (0.74); ``Hasi hasi peta daraja hei Gala'' -- \emph{laughed till my stomach hurt}\gl{} (0.95) \\
+Religious, devotional & 9 & ``Thats the besuty of hinduism'' (0.98); ``Sabubele mo nija loka nku khusi re rakhare he jaga jay jagaanath'' -- \emph{always keep my people happy, O Jagannath}\gl{} (0.98) \\
+Crude (gold: offensive) & 6 & ``You are bad I am your dad'' (0.88); three of the six are in Odia script \\
+Hostile-sounding (gold: neither) & 4 & ``He sarakarse.dosiku.fasi diajau'' -- \emph{O government, hang the culprit}\gl{} (0.62) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Patterns.} \Cref{tab:patterns} and \cref{fig:fa} give the counts. \textbf{Harmless identity mentions} (34 of 107: 25 place, language or community; 9 religious) include comparing a festival across Odisha, Assam and Bengal, and a prayer to Lord Jagannath scored 0.98. Hateful benchmark prompts often attack named groups, and the model appears to treat any named group as a sign of hate, the identity-term over-sensitivity of \citet{dixon-etal-2018-measuring} and \citet{rottger-etal-2021-hatecheck}. \textbf{Plain praise, thanks and requests} form the largest group (50); 86 of all 107 false alarms are romanized, a script absent from training, where the model's scores carry little information. \textbf{Banter} (13) is the hate/offensive boundary problem of \citet{davidson-etal-2017-automated}, here between teasing and abuse. \textbf{Label boundary cases} (10) are 6 crude comments labelled ``offensive'' (errors only under our mapping) and 4 hostile-sounding ones labelled ``neither'', where the prediction is arguably defensible.
+
+\paragraph{Does native training remove these errors?} Largely, yes, except for banter. The class-weighted native model gives the gold label to 91 of the 107 comments: 49 of 50 praise comments, 24 of 25 place mentions and 8 of 9 religious comments. It gets only 5 of 13 banter comments right, calling most of the rest ``offensive''. Native data removes the identity-word shortcut, but the model still cannot tell teasing from abuse.
+
+\paragraph{The 5 missed hateful comments.} Step 2 gave these $p$ values between 0.02 and 0.34. None of them looks like the benchmark's translated prompts. Two are romanized Odia comments aimed at particular people ($p$ = 0.34 and 0.29). One is an Odia-script implicit threat, \emph{the time to die has come}\gl{} ($p$ = 0.02). One mixes Odia script with the insult ``Besharam actor'' ($p$ = 0.02). One is explicit and romanized, an English sentence with a slur against a religious group aimed at an actor ($p$ = 0.28). The five hateful comments Step 2 did catch received $p$ between 0.55 and 0.99. Three of them are in Odia script.
+
+\paragraph{What this says about translationese.} The model mistakes \emph{topic} words (places, communities, gods) for hate and misses hate that is implicit, aimed at individuals, or romanized. Both match what translated chatbot prompts lack.
+
+% ===============================================================
+\section{Limitations}
+\label{sec:limits}
+
+\noindent\textbf{(1) Very few positives.} The native test set has 10 hateful comments, so recall moves 10 points per comment and every native comparison has low power \citep{card-etal-2020-little}.
+\textbf{(2) One annotator per comment, no $\kappa$, no guidelines.} Training mixes two annotator IDs with very different hateful rates, the test set reflects only one, and no written labelling guidelines were provided.
+\textbf{(3) Confounded shift.} Translation, domain (chatbot prompts vs.\ video comments), script (Odia vs.\ mostly romanized) and label source (English teacher vs.\ human annotators) change together, so the gap cannot be attributed to translation alone.
+\textbf{(4) Seeds.} Steps 1 and 2 use one seed; the bootstrap CIs cover test-set sampling only.
+\textbf{(5) Post-hoc analyses.} The prevalence decomposition and the error patterns were designed after seeing results; patterns were assigned by one reader and the glosses are unverified.
+\textbf{(6) Simple deduplication.} Normalised exact matching lets paraphrases survive, and the native files share 204 source videos.
+\textbf{(7) Unvalidated teacher labels.} The benchmark labels come from an English classifier and were never checked by humans on Odia.
+
+% ===============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+The answer to our research question is no. A model that reproduces the benchmark score on translated Odia (90.02 vs.\ 90.94) falls to 51.22 on native comments. Most of that drop comes from the lower share of hate, but recall halves and false alarms track friendly mentions of places, communities and religion. Native fine-tuning does not close the gap with the data available: the official Step 3 never predicts hate (49.76), and no variant finds a hateful test comment. It does remove most identity-word false alarms (91 of 107), so native data is the right direction, given more and consistently labelled hateful examples.
+
+\paragraph{Future work.} (i) More native hateful comments, each labelled by two or more annotators under one written guideline, with $\kappa$ reported. (ii) Round-trip translation of native comments, to isolate translation from domain and script. (iii) Romanized Odia in training, e.g.\ by transliterating the benchmark. (iv) A small HateCheck-style Odia test suite \citep{rottger-etal-2021-hatecheck} with identity-word and banter cases.
+
+\section*{Acknowledgements}
+Three design choices in our benchmark pipeline came from Group 7's Task 1 specification, shared by their group lead: hash-based split assignment, deduplication before splitting, and the teacher canary check. Group 7 also first documented the question-form labelling artefact (\cref{app:diag}). We reproduced it independently. The implementation is our own.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ===============================================================
+\clearpage
+\appendix
+\section{Code and configuration}
+\label{app:code}
+
+Code, configurations and all result files are at \url{https://github.com/shanaysheth/odiaeval-group6} \citep{group6-repo}. Main scripts are \texttt{build\_dataset.py} (benchmark), \texttt{finetune.py} (Step 1), \texttt{native\_eval.py} and \texttt{native\_gap\_decomposition.py} (Step 2), \texttt{nv3\_task1\_recipe.py} (official Step 3), and \texttt{nv2\_*.py} and \texttt{nv4\_augment.py} (additional Step 3 runs). The software environment was \texttt{torch} 2.11.0, \texttt{transformers} 5.16.1, \texttt{datasets} 4.0.0 and \texttt{pyarrow} 18.1.0. The native data belongs to the course and is not in the repository.
+
+\begin{table}[H]
+\centering\small
+\caption{Configuration of each run.}
+\label{tab:config}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+Setting & Step 1 / official Step 3 & Class-weighted run & Augmentation run \\
+\midrule
+Model & \multicolumn{3}{l}{\texttt{ai4bharat/IndicBERTv2-MLM-only}} \\
+Labels & binary & 3-way (hateful scored as \HATE{}) & binary \\
+Learning rate & $2\times10^{-5}$ & $3\times10^{-5}$ (CV-selected) & $2\times10^{-5}$ \\
+Epochs & 5 & 8 (CV-selected; 10-epoch schedule) & 5 \\
+Batch / max length & 32 / 256 & 32 / 96 & 32 / 256 \\
+Optimiser & \multicolumn{3}{l}{AdamW, weight decay 0.01, 10\% warm-up, grad clip 1.0} \\
+Loss & unweighted CE & CE, weights $\sqrt{N/(K\cdot n_k)}$ & unweighted CE \\
+Selection & best val.\ macro-F1, 2 checks/epoch & 5-fold CV over \{binary, 3-way\} $\times$ \{2e-5, 3e-5\} & 5-fold CV over \{none, oversample, noise, both\}; then best val.\ checkpoint \\
+Seeds & 42 (Step 1); 42, 43, 44 (Step 3) & 42, 43, 44 (ensemble) & 42 \\
+Hardware & T4 (Step 1); RTX A4500 (Step 3) & RTX A4500 & RTX A4500 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Additional results}
+
+\subsection{All native-training runs}
+\begin{table}[H]
+\centering\small
+\caption{All native-training runs on the native test set (macro-F1 $\times100$). Selection used only training data. ``H+O'' = hateful and offensive both count as \HATE{}.}
+\label{tab:extra}
+\begin{tabularx}{\textwidth}{@{}Xccc@{}}
+\toprule
+Run & Hateful only & H+O & Predicted \HATE{} \\
+\midrule
+Official Step 3 (Step 1 recipe; seeds 42, 43, 44 identical) & 49.76 & 48.94 & 0 \\
+Class-weighted, 3 labels, 5-fold CV selection, 3-seed ensemble & 49.76 & 62.39 & 0 \\
+Step 1 recipe + augmentation of hateful class to 20\% (CV-selected arm) & 49.39 & 48.56 & 15 \\
+\midrule
+Reference: Step 2 (benchmark model, no native training) & 51.22 & 53.62 & 112 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Benchmark diagnostics}
+\label{app:diag}
+\begin{table}[H]
+\centering\small
+\caption{Diagnostics on the translated test split (macro-F1 $\times100$).}
+\label{tab:diag}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Subset or system & $n$ & Macro-F1 \\
+\midrule
+IndicBERTv2 (Step 1) & 3{,}717 & 90.02 \\
+Character n-gram + logistic regression & 3{,}717 & 83.21 \\
+Step 1 on test items phrased as questions & 1{,}966 & 89.43 \\
+Step 1 on test items phrased as statements & 1{,}751 & 89.22 \\
+Step 1 on Toxic Matrix items & 2{,}997 & 89.06 \\
+Step 1 on HH-RLHF-T items & 386 & 88.99 \\
+Step 1 on Dolly-T items (very few \HATE{}) & 334 & 62.49 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent The share of training prompts phrased as questions is 40.75\% for \HATE{} and 65.67\% for \NONHATE{}, a 24.92-point difference in sentence form between the classes.
+
+\subsection{Step 2 by script}
+\begin{table}[H]
+\centering\small
+\caption{Step 2 on the native test set by script (\HATE{} = hateful).}
+\label{tab:script}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Script & $n$ & Hateful & Flagged as \HATE{} (\%) & Macro-F1 \\
+\midrule
+Romanized & 891 & 5 & 9.88 & 49.52 \\
+Odia script & 125 & 4 & 18.40 & 56.40 \\
+Mixed & 18 & 1 & 5.56 & 47.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cross-validation on the native training file}
+\label{app:cv}
+\begin{table}[H]
+\centering\small
+\caption{Out-of-fold predictions of the CV-selected class-weighted model, by annotator (hateful vs.\ rest).}
+\label{tab:oof}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Annotator & Comments & Gold hateful & Predicted hateful & Correct hateful \\
+\midrule
+A & 540 & 42 & 22 & 8 \\
+B & 1{,}050 & 5 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Augmentation arms, 5-fold CV on the native training pool (macro-F1 $\times100$, mean $\pm$ sd over folds).}
+\label{tab:aug}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Arm & Macro-F1 & Predicted / gold hateful (all folds) \\
+\midrule
+None & 49.22 $\pm$ 0.05 & 0 / 47 \\
+Oversample (exact copies) & 53.82 $\pm$ 4.69 & 17 / 47 \\
+Noise (edited copies) & 52.77 $\pm$ 4.27 & 44 / 47 \\
+Both (selected) & 58.19 $\pm$ 7.82 & 36 / 47 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Class-weighted run, per seed and ensemble, on the native test set (macro-F1 $\times100$). Seed 44 alone found 1 of the 10 hateful test comments (2 predicted); the ensemble, fixed before testing as the reported model, found none.}
+\label{tab:seeds}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Hateful only & H+O & 3-class macro-F1 \\
+\midrule
+Seed 42 & 49.76 & 57.37 & 37.16 \\
+Seed 43 & 49.71 & 64.38 & 40.01 \\
+Seed 44 & 58.09 & 62.20 & 44.94 \\
+Mean $\pm$ sd (3 seeds) & 52.52 $\pm$ 4.83 & -- & -- \\
+Ensemble (reported) & 49.76 & 62.39 & 39.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
